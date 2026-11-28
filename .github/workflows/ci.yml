@@ -47,10 +47,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      # Scans the whole git history for anything that looks like a key. The findings already in the baseline are the old
-      # keys that were committed in April 2026 (they have been revoked); anything new fails the build.
+      # Scans the whole git history for anything that looks like a key. The old findings listed in .gitleaksignore (keys
+      # committed in April 2026) are skipped so that only NEW leaks fail the build. Listed does not mean safe: see
+      # docs/security.md for which of those keys are confirmed revoked.
       - name: gitleaks
         run: >-
           docker run --rm -v "$PWD:/repo:ro"
           zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
-          detect --source=/repo --baseline-path=/repo/.gitleaks-baseline.json --redact --no-banner --exit-code 1
+          detect --source=/repo --redact --no-banner --exit-code 1

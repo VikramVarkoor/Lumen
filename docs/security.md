@@ -14,7 +14,7 @@ Status of each item is one of:
 
 | # | Item | Status | What protects it, and how it was checked | What remains |
 |---|---|---|---|---|
-| 1 | Secrets in the public git history | **Open risk** | A full-history scan (gitleaks, 191 MB of history) found 60 findings. They are recorded by fingerprint in `.gitleaks-baseline.json` so CI fails only on NEW leaks. The repo is public, so anything ever committed has been copied. | Revoke every key that was in `.env.local` or any old commit (Supabase service-role key and anon key, Anthropic, OpenAI, Google, Groq) at its provider. Rewriting history would not help: clones already exist. Not done yet. Until each old key is revoked at its provider it still works for anyone who has it. See section 4 for the order, because the live Vercel site depends on the old service-role key. |
+| 1 | Secrets in the public git history | **Partly protected** | A full-history scan (gitleaks) found old keys for Supabase, Groq, Anthropic, OpenAI and Google, plus Next.js build secrets. They are listed by fingerprint in `.gitleaksignore` so CI fails only on NEW leaks. The leaked Supabase `anon` and `service_role` keys were disabled and then tested: both are refused (2026-11-29). | The repo is public, so assume every old key was copied. Revocation of the old Groq, Anthropic, OpenAI and Google keys is not confirmed here: check each provider's console. Rewriting history would not help. |
 | 2 | No secret reaches the browser | **Protected** | Only two `NEXT_PUBLIC_` names exist: the Supabase URL and the Supabase anon key, which are public by design. A freshly built image was scanned: 33 files, 1,643 KiB of browser code, no key-shaped string, no `service_role` token, none of the real values from `.env.local`, no source map. A planted fake key makes the same scanner fail (negative control). The scan runs in the deploy pipeline before an image is pushed. | The anon key is public, so security depends on the database rules (item 4). |
 | 3 | Source maps and error text | **Protected** | `productionBrowserSourceMaps` is off and the bundle scan fails if any `.map` file is shipped. `X-Powered-By` is removed. The API returns fixed short messages (`Unauthorized`, `Too many requests`, `Invalid id`), never a stack trace or an upstream message; this is covered by route tests. | None known. |
 | 4 | Logs never contain keys, tokens or secret-bearing input | **Protected** | Every log line passes through redaction: key shapes (Groq, Google, Supabase, JWT, `Bearer`, password-in-URL) and the exact values of the secret settings. No log call carries the question text. Unit tests plus a mutation check (redaction switched off, tests fail). After the deploy rehearsal the container logs were searched for the test secrets: none. nginx writes no access log. | Third-party libraries could log on their own; none were seen in the rehearsal logs. |
@@ -23,7 +23,7 @@ Status of each item is one of:
 
 | # | Item | Status | What protects it, and how it was checked | What remains |
 |---|---|---|---|---|
-| 5 | Row-level security on every table | **Partly protected** | There is one table, `query_history`. `supabase/schema.sql` and `supabase/migrations/20261123_tighten_query_history_rls.sql` revoke the anon role entirely and allow a signed-in user to read and insert ONLY rows where `user_id` is their own id; there is no update or delete policy and a size CHECK constraint. | **The migration has to be run once in the Supabase SQL editor.** Going by the committed schema, the old setup already limits READS to your own rows; the hole is INSERTS, which are open to anyone holding the public anon key, even under another user's id, and app code cannot stop it because such a request never touches the app. I cannot see or change your live database, and the tests use a fake Supabase, so I have not proven the live policies. Until it runs, the old, too-open insert policies are still live. |
+| 5 | Row-level security on every table | **Partly protected** | There is one table, `query_history`. The migration `supabase/migrations/20261123_tighten_query_history_rls.sql` was run on the live database (2026-11-29): it has exactly two policies, read own rows and insert own rows, both for signed-in users only, and a request with the public key is refused (`permission denied`). A signed-in question was saved and read back under these rules. | A test that one signed-in user cannot see another's rows has not been run against the live database. |
 | 6 | Service-role key only where needed | **Protected** | The app no longer uses a service-role key anywhere. Every read and write on the server uses a client carrying the caller's own token, so the database itself decides what that user may touch. `SUPABASE_SERVICE_ROLE_KEY` can be deleted from every environment. A test fails if it reappears in the database module, the query and history routes, the cache or the rate limiter. | The old key still has to be rotated (item 1). |
 | 7 | Every query checks ownership | **Protected** | Reads filter on `id` and on `user_id` in the query itself, on top of row-level security. Ids are validated as UUIDs before use. Another user's id returns 404. Tested, and a mutation check (ownership filter removed) makes a test fail. | None known. |
 | 8 | Parameterized database access | **Protected** | All access goes through the Supabase query builder, which sends parameters separately. The app builds no SQL strings. | None known. |
@@ -96,12 +96,16 @@ This is not t3.small data. A repeat on the real instance belongs to stage 4c and
 
 ## 4. Not verified, and what must happen before deploying
 
-Do these in this order:
+Done:
 
-1. Run `supabase/migrations/20261123_tighten_query_history_rls.sql` in the Supabase SQL editor. The committed code writes history with the service-role key, which skips row-level security, so removing the open policies should not affect the live site. Then test with two accounts that neither can read the other's history, and that an insert with only the anon key is refused.
-2. Set `GEMINI_API_KEY` on Vercel.
-3. Ship the new code.
-4. Revoke the old keys at every provider. The committed code reads and writes history with the old service-role key, so revoking it BEFORE step 3 stops history on the live site. If a leaked key can be used against real data now, revoke at once and accept that. If rotating changes the anon key, update it in Vercel and redeploy.
+- Database migration run on the live database.
+- New Supabase publishable and secret keys in use; the leaked legacy keys are disabled and refused.
+
+Still to do:
+
+1. Check that one signed-in user cannot see another's rows on the live database.
+2. Confirm the old Groq, Anthropic, OpenAI and Google keys are revoked at each provider.
+3. Ship the new code to the live site. Until then its two retired Groq models fail, so it also cannot save history.
 
 Also open:
 
