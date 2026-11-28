@@ -12,7 +12,7 @@ import { VerdictPanel } from '@/components/results/VerdictPanel'
 import { StatusStrip, RateLimitBanner, NoticeBanner } from '@/components/results/StatusStrip'
 import { SpectrumBar } from '@/components/fx/SpectrumBar'
 import { LiveScene } from '@/components/results/LiveScene'
-import { setEnergy } from '@/lib/fx/energy'
+import { setCalm, setEnergy } from '@/lib/fx/energy'
 import { ALL_MODELS, PENDING_KEY } from '@/lib/prompts'
 import type { ModelId } from '@/types'
 
@@ -56,6 +56,21 @@ export default function DashboardPage() {
     setEnergy(phase === 'done' ? 0 : phase === 'models' ? 0.5 : phase === 'judging' ? 0.85 : 1)
     return () => setEnergy(0)
   }, [phase])
+
+  // Ease the background while the text is written, and for a moment after, while the verdict slides in.
+  const wasWriting = useRef(false)
+  useEffect(() => {
+    if (phase === 'writing') {
+      wasWriting.current = true
+      setCalm(true)
+      return
+    }
+    const wait = phase === 'done' && wasWriting.current ? 1500 : 0
+    wasWriting.current = false
+    const timer = setTimeout(() => setCalm(false), wait)
+    return () => clearTimeout(timer)
+  }, [phase])
+  useEffect(() => () => setCalm(false), [])
 
   const ask = useCallback(
     (query: string, models: ModelId[]) => {

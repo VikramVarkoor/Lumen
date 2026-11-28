@@ -11,6 +11,7 @@ x-app: &app
   environment:
     MOCK_UPSTREAM: "1"
     ALLOW_MOCK_UPSTREAM: "1"   # mock mode is refused in a production build without this second switch
+    SYNTHESIS_PACE_MS: "8"   # the pacing the published results were measured with
     MOCK_DELAY_MS: ${LT_MOCK_DELAY_MS:-300}
     # LT_REDIS_URL="" (set but empty) turns Redis off, to measure the in-memory fallback.
     REDIS_URL: ${LT_REDIS_URL-redis://redis:6379}

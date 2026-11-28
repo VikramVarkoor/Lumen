@@ -6,3 +6,11 @@ export const setEnergy = (v: number) => {
   energy = v
 }
 export const getEnergy = () => energy
+
+// True while the answer is being written onto the page. The background shader then draws every other frame, leaving
+// the graphics chip free for the text effects.
+let calm = false
+export const setCalm = (v: boolean) => {
+  calm = v
+}
+export const isCalm = () => calm

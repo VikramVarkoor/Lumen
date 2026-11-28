@@ -57,6 +57,10 @@ function jsonResponse(status: number, body: unknown, headers: Record<string, str
   })
 }
 
+// The judge's text is complete before it is replayed to the browser in small pieces. This is the pause between pieces.
+// Slower means fewer words fading in at once, which keeps the page smooth. (Load tests set it back to 8.)
+const synthesisPaceMs = () => Number(process.env.SYNTHESIS_PACE_MS ?? 25)
+
 export async function POST(req: NextRequest) {
   const t0 = Date.now()
   const requestId = crypto.randomUUID()
@@ -512,7 +516,7 @@ export async function POST(req: NextRequest) {
           for (let i = 0; i < synthesis.length; i += 15) {
             if (ac.signal.aborted) return disconnected()
             send({ type: 'synthesis_chunk', content: synthesis.slice(i, i + 15) })
-            await sleep(8)
+            await sleep(synthesisPaceMs())
           }
 
           if (verdictResult) {
