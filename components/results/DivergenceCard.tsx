@@ -12,166 +12,49 @@ interface DivergenceCardProps {
 export function DivergenceCard({ modelStates, agreementScore }: DivergenceCardProps) {
   if (!agreementScore || agreementScore.breakdown.length === 0) return null
 
-  const mostDivergent = [...agreementScore.breakdown].sort((a, b) => a.similarity - b.similarity)[0]
-  const mostAligned = [...agreementScore.breakdown].sort((a, b) => b.similarity - a.similarity)[0]
-  const modelA = MODELS.find(m => m.id === mostDivergent.modelA)
-  const modelB = MODELS.find(m => m.id === mostDivergent.modelB)
+  const sorted = [...agreementScore.breakdown].sort((a, b) => a.similarity - b.similarity)
+  const mostDivergent = sorted[0]
+  const mostAligned = sorted[sorted.length - 1]
+  const modelA = MODELS.find((m) => m.id === mostDivergent.modelA)
+  const modelB = MODELS.find((m) => m.id === mostDivergent.modelB)
+  const alignedA = MODELS.find((m) => m.id === mostAligned.modelA)
+  const alignedB = MODELS.find((m) => m.id === mostAligned.modelB)
 
-  const getSnippet = (modelId: ModelId) => {
-    const content = modelStates[modelId]?.content || ''
-    const clean = content.replace(/[#*`\-]/g, '').trim()
+  const snippet = (modelId: ModelId) => {
+    const clean = (modelStates[modelId]?.content || '').replace(/[#*`\-]/g, '').trim()
     const sentence = clean.split(/[.!?]/)[0]
-    return (sentence.length > 140 ? sentence.slice(0, 140) + '…' : sentence + '.').trim()
+    return (sentence.length > 130 ? sentence.slice(0, 130) + '…' : sentence + '.').trim()
   }
 
   return (
-    <div style={{
-      background: 'var(--bg-card)',
-      border: '1px solid var(--border)',
-      borderRadius: '16px',
-      overflow: 'hidden',
-    }}>
-      {/* Header */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 8,
-        padding: '12px 20px',
-        borderBottom: '1px solid var(--border-subtle)',
-      }}>
-        <span style={{ color: '#E88080', fontSize: 14 }}>⟡</span>
-        <span style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 11,
-          textTransform: 'uppercase' as const,
-          letterSpacing: '0.08em',
-          color: 'var(--text-muted)',
-          flex: 1,
-        }}>
-          Where they diverged most
-        </span>
-        <span style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 12,
-          color: '#E88080',
-          fontWeight: 500,
-        }}>
-          {mostDivergent.similarity}% overlap
-        </span>
+    <section className="divergence glass" aria-label="Where the models diverged">
+      <header className="side-head">
+        <h3>Where they diverged</h3>
+        <span className="overlap-chip bad">{mostDivergent.similarity}% overlap</span>
+      </header>
+
+      <div className="diverge-quotes">
+        {[
+          { m: modelA, id: mostDivergent.modelA },
+          { m: modelB, id: mostDivergent.modelB },
+        ].map(({ m, id }) => (
+          <blockquote key={id} style={{ '--c': m?.color } as React.CSSProperties}>
+            <span className="quote-name">
+              <span className="chip-dot" />
+              {m?.name}
+            </span>
+            <p>“{snippet(id)}”</p>
+          </blockquote>
+        ))}
       </div>
 
-      {/* Quotes side by side */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr auto 1fr',
-        alignItems: 'stretch',
-      }}>
-        {/* Model A */}
-        <div style={{ padding: '16px 20px' }}>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6,
-            marginBottom: 8,
-            fontFamily: 'var(--font-mono)',
-            fontSize: 11,
-            fontWeight: 500,
-            color: modelA?.color,
-          }}>
-            <span style={{
-              width: 6, height: 6,
-              borderRadius: '50%',
-              background: modelA?.color,
-              flexShrink: 0,
-              display: 'inline-block',
-            }} />
-            {modelA?.name}
-          </div>
-          <p style={{
-            fontSize: 13,
-            color: 'var(--text-muted)',
-            lineHeight: 1.65,
-            fontStyle: 'italic',
-            margin: 0,
-          }}>
-            "{getSnippet(mostDivergent.modelA)}"
-          </p>
-        </div>
-
-        {/* VS divider */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '0 16px',
-          borderLeft: '1px solid var(--border-subtle)',
-          borderRight: '1px solid var(--border-subtle)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: 10,
-          color: 'var(--text-faint)',
-          textTransform: 'uppercase' as const,
-          letterSpacing: '0.1em',
-        }}>
-          vs
-        </div>
-
-        {/* Model B */}
-        <div style={{ padding: '16px 20px' }}>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6,
-            marginBottom: 8,
-            fontFamily: 'var(--font-mono)',
-            fontSize: 11,
-            fontWeight: 500,
-            color: modelB?.color,
-          }}>
-            <span style={{
-              width: 6, height: 6,
-              borderRadius: '50%',
-              background: modelB?.color,
-              flexShrink: 0,
-              display: 'inline-block',
-            }} />
-            {modelB?.name}
-          </div>
-          <p style={{
-            fontSize: 13,
-            color: 'var(--text-muted)',
-            lineHeight: 1.65,
-            fontStyle: 'italic',
-            margin: 0,
-          }}>
-            "{getSnippet(mostDivergent.modelB)}"
-          </p>
-        </div>
-      </div>
-
-      {/* Footer */}
-      {mostAligned && mostAligned.similarity !== mostDivergent.similarity && (
-        <div style={{
-          padding: '10px 20px',
-          borderTop: '1px solid var(--border-subtle)',
-          fontSize: 12,
-          color: 'var(--text-faint)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 4,
-        }}>
-          <span>Most aligned:</span>
-          <span style={{ color: MODELS.find(m => m.id === mostAligned.modelA)?.color }}>
-            {MODELS.find(m => m.id === mostAligned.modelA)?.name}
-          </span>
-          <span>&</span>
-          <span style={{ color: MODELS.find(m => m.id === mostAligned.modelB)?.color }}>
-            {MODELS.find(m => m.id === mostAligned.modelB)?.name}
-          </span>
-          <span style={{ fontFamily: 'var(--font-mono)', color: '#80C880', marginLeft: 4 }}>
-            {mostAligned.similarity}% overlap
-          </span>
-        </div>
+      {mostAligned.similarity !== mostDivergent.similarity && (
+        <p className="diverge-foot">
+          Most aligned: <span style={{ color: alignedA?.color }}>{alignedA?.name}</span> and{' '}
+          <span style={{ color: alignedB?.color }}>{alignedB?.name}</span>
+          <span className="overlap-chip good">{mostAligned.similarity}%</span>
+        </p>
       )}
-    </div>
+    </section>
   )
 }

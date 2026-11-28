@@ -1,0 +1,238 @@
+ Container lumen-loadtest-k6-run-86a240d62197 Creating 
+ Container lumen-loadtest-k6-run-86a240d62197 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /lt/k6/s3-stampede.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 20 max VUs, 10m30s max duration (incl. graceful stop):
+              * herd: 15 iterations for each of 20 VUs (maxDuration: 10m0s, exec: trial, gracefulStop: 30s)
+
+
+running (00m01.0s), 20/20 VUs, 0 complete and 0 interrupted iterations
+herd   [   0% ] 20 VUs  00m01.0s/10m0s  000/300 iters, 15 per VU
+
+running (00m01.9s), 20/20 VUs, 0 complete and 0 interrupted iterations
+herd   [   0% ] 20 VUs  00m02.0s/10m0s  000/300 iters, 15 per VU
+
+running (00m02.9s), 20/20 VUs, 0 complete and 0 interrupted iterations
+herd   [   0% ] 20 VUs  00m03.0s/10m0s  000/300 iters, 15 per VU
+
+running (00m03.9s), 20/20 VUs, 20 complete and 0 interrupted iterations
+herd   [   7% ] 20 VUs  00m04.0s/10m0s  020/300 iters, 15 per VU
+
+running (00m04.9s), 20/20 VUs, 20 complete and 0 interrupted iterations
+herd   [   7% ] 20 VUs  00m05.0s/10m0s  020/300 iters, 15 per VU
+
+running (00m05.9s), 20/20 VUs, 20 complete and 0 interrupted iterations
+herd   [   7% ] 20 VUs  00m06.0s/10m0s  020/300 iters, 15 per VU
+
+running (00m06.9s), 20/20 VUs, 20 complete and 0 interrupted iterations
+herd   [   7% ] 20 VUs  00m07.0s/10m0s  020/300 iters, 15 per VU
+
+running (00m07.9s), 20/20 VUs, 20 complete and 0 interrupted iterations
+herd   [   7% ] 20 VUs  00m08.0s/10m0s  020/300 iters, 15 per VU
+
+running (00m08.9s), 20/20 VUs, 40 complete and 0 interrupted iterations
+herd   [  13% ] 20 VUs  00m09.0s/10m0s  040/300 iters, 15 per VU
+
+running (00m09.9s), 20/20 VUs, 40 complete and 0 interrupted iterations
+herd   [  13% ] 20 VUs  00m10.0s/10m0s  040/300 iters, 15 per VU
+
+running (00m10.9s), 20/20 VUs, 40 complete and 0 interrupted iterations
+herd   [  13% ] 20 VUs  00m11.0s/10m0s  040/300 iters, 15 per VU
+
+running (00m11.9s), 20/20 VUs, 40 complete and 0 interrupted iterations
+herd   [  13% ] 20 VUs  00m12.0s/10m0s  040/300 iters, 15 per VU
+
+running (00m12.9s), 20/20 VUs, 40 complete and 0 interrupted iterations
+herd   [  13% ] 20 VUs  00m13.0s/10m0s  040/300 iters, 15 per VU
+
+running (00m13.9s), 20/20 VUs, 60 complete and 0 interrupted iterations
+herd   [  20% ] 20 VUs  00m14.0s/10m0s  060/300 iters, 15 per VU
+
+running (00m14.9s), 20/20 VUs, 60 complete and 0 interrupted iterations
+herd   [  20% ] 20 VUs  00m15.0s/10m0s  060/300 iters, 15 per VU
+
+running (00m15.9s), 20/20 VUs, 60 complete and 0 interrupted iterations
+herd   [  20% ] 20 VUs  00m16.0s/10m0s  060/300 iters, 15 per VU
+
+running (00m16.9s), 20/20 VUs, 60 complete and 0 interrupted iterations
+herd   [  20% ] 20 VUs  00m17.0s/10m0s  060/300 iters, 15 per VU
+
+running (00m17.9s), 20/20 VUs, 60 complete and 0 interrupted iterations
+herd   [  20% ] 20 VUs  00m18.0s/10m0s  060/300 iters, 15 per VU
+
+running (00m18.9s), 20/20 VUs, 80 complete and 0 interrupted iterations
+herd   [  27% ] 20 VUs  00m19.0s/10m0s  080/300 iters, 15 per VU
+
+running (00m19.9s), 20/20 VUs, 80 complete and 0 interrupted iterations
+herd   [  27% ] 20 VUs  00m20.0s/10m0s  080/300 iters, 15 per VU
+
+running (00m20.9s), 20/20 VUs, 80 complete and 0 interrupted iterations
+herd   [  27% ] 20 VUs  00m21.0s/10m0s  080/300 iters, 15 per VU
+
+running (00m21.8s), 20/20 VUs, 80 complete and 0 interrupted iterations
+herd   [  27% ] 20 VUs  00m22.0s/10m0s  080/300 iters, 15 per VU
+
+running (00m22.8s), 20/20 VUs, 80 complete and 0 interrupted iterations
+herd   [  27% ] 20 VUs  00m23.0s/10m0s  080/300 iters, 15 per VU
+
+running (00m23.8s), 20/20 VUs, 100 complete and 0 interrupted iterations
+herd   [  33% ] 20 VUs  00m24.0s/10m0s  100/300 iters, 15 per VU
+
+running (00m24.8s), 20/20 VUs, 100 complete and 0 interrupted iterations
+herd   [  33% ] 20 VUs  00m25.0s/10m0s  100/300 iters, 15 per VU
+
+running (00m25.8s), 20/20 VUs, 100 complete and 0 interrupted iterations
+herd   [  33% ] 20 VUs  00m26.0s/10m0s  100/300 iters, 15 per VU
+
+running (00m26.8s), 20/20 VUs, 100 complete and 0 interrupted iterations
+herd   [  33% ] 20 VUs  00m27.0s/10m0s  100/300 iters, 15 per VU
+
+running (00m27.8s), 20/20 VUs, 100 complete and 0 interrupted iterations
+herd   [  33% ] 20 VUs  00m28.0s/10m0s  100/300 iters, 15 per VU
+
+running (00m28.8s), 20/20 VUs, 120 complete and 0 interrupted iterations
+herd   [  40% ] 20 VUs  00m29.0s/10m0s  120/300 iters, 15 per VU
+
+running (00m29.8s), 20/20 VUs, 120 complete and 0 interrupted iterations
+herd   [  40% ] 20 VUs  00m30.0s/10m0s  120/300 iters, 15 per VU
+
+running (00m30.8s), 20/20 VUs, 120 complete and 0 interrupted iterations
+herd   [  40% ] 20 VUs  00m31.0s/10m0s  120/300 iters, 15 per VU
+
+running (00m31.6s), 20/20 VUs, 120 complete and 0 interrupted iterations
+herd   [  40% ] 20 VUs  00m32.0s/10m0s  120/300 iters, 15 per VU
+
+running (00m32.6s), 20/20 VUs, 120 complete and 0 interrupted iterations
+herd   [  40% ] 20 VUs  00m33.0s/10m0s  120/300 iters, 15 per VU
+
+running (00m33.6s), 20/20 VUs, 140 complete and 0 interrupted iterations
+herd   [  47% ] 20 VUs  00m34.0s/10m0s  140/300 iters, 15 per VU
+
+running (00m34.6s), 20/20 VUs, 140 complete and 0 interrupted iterations
+herd   [  47% ] 20 VUs  00m35.0s/10m0s  140/300 iters, 15 per VU
+
+running (00m35.6s), 20/20 VUs, 140 complete and 0 interrupted iterations
+herd   [  47% ] 20 VUs  00m36.0s/10m0s  140/300 iters, 15 per VU
+
+running (00m36.6s), 20/20 VUs, 140 complete and 0 interrupted iterations
+herd   [  47% ] 20 VUs  00m37.0s/10m0s  140/300 iters, 15 per VU
+
+running (00m37.6s), 20/20 VUs, 140 complete and 0 interrupted iterations
+herd   [  47% ] 20 VUs  00m38.0s/10m0s  140/300 iters, 15 per VU
+
+running (00m38.6s), 20/20 VUs, 160 complete and 0 interrupted iterations
+herd   [  53% ] 20 VUs  00m39.0s/10m0s  160/300 iters, 15 per VU
+
+running (00m39.6s), 20/20 VUs, 160 complete and 0 interrupted iterations
+herd   [  53% ] 20 VUs  00m40.0s/10m0s  160/300 iters, 15 per VU
+
+running (00m40.6s), 20/20 VUs, 160 complete and 0 interrupted iterations
+herd   [  53% ] 20 VUs  00m41.0s/10m0s  160/300 iters, 15 per VU
+
+running (00m41.5s), 20/20 VUs, 160 complete and 0 interrupted iterations
+herd   [  53% ] 20 VUs  00m42.0s/10m0s  160/300 iters, 15 per VU
+
+running (00m42.5s), 20/20 VUs, 160 complete and 0 interrupted iterations
+herd   [  53% ] 20 VUs  00m43.0s/10m0s  160/300 iters, 15 per VU
+
+running (00m43.5s), 20/20 VUs, 180 complete and 0 interrupted iterations
+herd   [  60% ] 20 VUs  00m44.0s/10m0s  180/300 iters, 15 per VU
+
+running (00m44.5s), 20/20 VUs, 180 complete and 0 interrupted iterations
+herd   [  60% ] 20 VUs  00m45.0s/10m0s  180/300 iters, 15 per VU
+
+running (00m45.5s), 20/20 VUs, 180 complete and 0 interrupted iterations
+herd   [  60% ] 20 VUs  00m46.0s/10m0s  180/300 iters, 15 per VU
+
+running (00m46.5s), 20/20 VUs, 180 complete and 0 interrupted iterations
+herd   [  60% ] 20 VUs  00m47.0s/10m0s  180/300 iters, 15 per VU
+
+running (00m47.5s), 20/20 VUs, 180 complete and 0 interrupted iterations
+herd   [  60% ] 20 VUs  00m48.0s/10m0s  180/300 iters, 15 per VU
+
+running (00m48.5s), 20/20 VUs, 200 complete and 0 interrupted iterations
+herd   [  67% ] 20 VUs  00m49.0s/10m0s  200/300 iters, 15 per VU
+
+running (00m49.5s), 20/20 VUs, 200 complete and 0 interrupted iterations
+herd   [  67% ] 20 VUs  00m50.0s/10m0s  200/300 iters, 15 per VU
+
+running (00m50.5s), 20/20 VUs, 200 complete and 0 interrupted iterations
+herd   [  67% ] 20 VUs  00m51.0s/10m0s  200/300 iters, 15 per VU
+
+running (00m51.4s), 20/20 VUs, 200 complete and 0 interrupted iterations
+herd   [  67% ] 20 VUs  00m52.0s/10m0s  200/300 iters, 15 per VU
+
+running (00m52.4s), 20/20 VUs, 200 complete and 0 interrupted iterations
+herd   [  67% ] 20 VUs  00m53.0s/10m0s  200/300 iters, 15 per VU
+
+running (00m53.4s), 20/20 VUs, 220 complete and 0 interrupted iterations
+herd   [  73% ] 20 VUs  00m54.0s/10m0s  220/300 iters, 15 per VU
+
+running (00m54.4s), 20/20 VUs, 220 complete and 0 interrupted iterations
+herd   [  73% ] 20 VUs  00m55.0s/10m0s  220/300 iters, 15 per VU
+
+running (00m55.4s), 20/20 VUs, 220 complete and 0 interrupted iterations
+herd   [  73% ] 20 VUs  00m56.0s/10m0s  220/300 iters, 15 per VU
+
+running (00m56.4s), 20/20 VUs, 220 complete and 0 interrupted iterations
+herd   [  73% ] 20 VUs  00m57.0s/10m0s  220/300 iters, 15 per VU
+
+running (00m57.4s), 20/20 VUs, 220 complete and 0 interrupted iterations
+herd   [  73% ] 20 VUs  00m58.0s/10m0s  220/300 iters, 15 per VU
+
+running (00m58.4s), 20/20 VUs, 240 complete and 0 interrupted iterations
+herd   [  80% ] 20 VUs  00m59.0s/10m0s  240/300 iters, 15 per VU
+
+running (00m59.4s), 20/20 VUs, 240 complete and 0 interrupted iterations
+herd   [  80% ] 20 VUs  01m00.0s/10m0s  240/300 iters, 15 per VU
+
+running (01m00.4s), 20/20 VUs, 240 complete and 0 interrupted iterations
+herd   [  80% ] 20 VUs  01m01.0s/10m0s  240/300 iters, 15 per VU
+
+running (01m01.3s), 20/20 VUs, 240 complete and 0 interrupted iterations
+herd   [  80% ] 20 VUs  01m02.0s/10m0s  240/300 iters, 15 per VU
+
+running (01m02.3s), 20/20 VUs, 240 complete and 0 interrupted iterations
+herd   [  80% ] 20 VUs  01m03.0s/10m0s  240/300 iters, 15 per VU
+
+running (01m03.3s), 20/20 VUs, 260 complete and 0 interrupted iterations
+herd   [  87% ] 20 VUs  01m04.0s/10m0s  260/300 iters, 15 per VU
+
+running (01m04.3s), 20/20 VUs, 260 complete and 0 interrupted iterations
+herd   [  87% ] 20 VUs  01m05.0s/10m0s  260/300 iters, 15 per VU
+
+running (01m05.3s), 20/20 VUs, 260 complete and 0 interrupted iterations
+herd   [  87% ] 20 VUs  01m06.0s/10m0s  260/300 iters, 15 per VU
+
+running (01m06.3s), 20/20 VUs, 260 complete and 0 interrupted iterations
+herd   [  87% ] 20 VUs  01m07.0s/10m0s  260/300 iters, 15 per VU
+
+running (01m07.3s), 20/20 VUs, 260 complete and 0 interrupted iterations
+herd   [  87% ] 20 VUs  01m08.0s/10m0s  260/300 iters, 15 per VU
+
+running (01m08.3s), 20/20 VUs, 280 complete and 0 interrupted iterations
+herd   [  93% ] 20 VUs  01m09.0s/10m0s  280/300 iters, 15 per VU
+
+running (01m09.3s), 20/20 VUs, 280 complete and 0 interrupted iterations
+herd   [  93% ] 20 VUs  01m10.0s/10m0s  280/300 iters, 15 per VU
+
+running (01m10.3s), 20/20 VUs, 280 complete and 0 interrupted iterations
+herd   [  93% ] 20 VUs  01m11.0s/10m0s  280/300 iters, 15 per VU
+
+running (01m11.3s), 20/20 VUs, 280 complete and 0 interrupted iterations
+herd   [  93% ] 20 VUs  01m12.0s/10m0s  280/300 iters, 15 per VU
+
+running (01m12.2s), 20/20 VUs, 280 complete and 0 interrupted iterations
+herd   [  93% ] 20 VUs  01m13.0s/10m0s  280/300 iters, 15 per VU
+
+running (01m13.2s), 00/20 VUs, 300 complete and 0 interrupted iterations
+herd ✓ [ 100% ] 20 VUs  01m13.9s/10m0s  300/300 iters, 15 per VU

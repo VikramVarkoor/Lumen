@@ -1,0 +1,141 @@
+# On every push to main: test, build the image, push it, deploy it, check it, and roll back if the check fails.
+# No access keys exist anywhere: each AWS job asks GitHub for a short-lived token and exchanges it for a role
+# (OIDC). Two roles: "build" can only push to one image repository; "deploy" can only run one deploy document on
+# the instance tagged Project=lumen. Pull requests never reach this workflow.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a new push waits for the running one instead of cancelling it half-way.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6390:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run type-check
+      - run: REQUIRE_REDIS=1 npm test
+      - run: npm audit --omit=dev --audit-level=critical
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write          # lets this job ask GitHub for the OIDC token; nothing else gets it
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_BUILD_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+      - name: Build
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/lumen:${{ github.sha }}
+          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          docker build \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL="$SUPABASE_URL" \
+            --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+            -t "$IMAGE" .
+      - name: Check that no secret is in the browser files
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/lumen:${{ github.sha }}
+        run: python3 scripts/check-client-bundle.py "$IMAGE"
+      - name: Push
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/lumen:${{ github.sha }}
+        run: docker push "$IMAGE"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production    # the GitHub environment (restrict it to the main branch; optionally require approval)
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Deploy on the instance (blue/green; the old version drains)
+        run: bash scripts/ssm-run.sh deploy "${{ github.sha }}"
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Health check, headers and streaming through the public HTTPS address
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+        run: python3 scripts/verify-deploy.py "$PUBLIC_URL"
+
+  rollback:
+    # Runs only if the deploy went through but the check on the public address failed.
+    needs: [deploy, verify]
+    if: ${{ always() && needs.deploy.result == 'success' && needs.verify.result == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Roll back to the previous version
+        run: bash scripts/ssm-run.sh rollback "${{ github.sha }}"
+      - name: Check the old version is serving again
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+        run: python3 scripts/verify-deploy.py "$PUBLIC_URL" --health-only
+      - name: The deploy failed and was rolled back
+        run: |
+          echo "::error::The new version failed its check on the public address. It was rolled back to the previous version."
+          exit 1

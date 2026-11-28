@@ -2,43 +2,20 @@
 
 import { useState, useCallback, useRef } from 'react'
 import { useAuth } from './useAuth'
-import type { ModelId, AgreementScore, StreamChunk, JudgeVerdict } from '@/types'
+import { SseParser, applyChunk, emptyMeta, emptyState, type QueryState, type ModelState } from '@/lib/stream'
+import type { ModelId } from '@/types'
 
-export interface ModelState {
-  content: string
-  isStreaming: boolean
-  durationMs?: number
-  error?: string
+// Re-exported so components keep importing these types from here.
+export type { ModelState, QueryMeta, QueryState } from '@/lib/stream'
+
+const numHeader = (res: Response, name: string): number | null => {
+  const v = res.headers.get(name)
+  return v !== null && v !== '' && !Number.isNaN(Number(v)) ? Number(v) : null
 }
-
-export interface QueryState {
-  isLoading: boolean
-  modelStates: Record<ModelId, ModelState>
-  synthesis: string
-  isSynthesizing: boolean
-  agreementScore: AgreementScore | null
-  verdict: JudgeVerdict | null
-  queryId: string | null
-  error: string | null
-}
-
-const initialModelState = (): ModelState => ({
-  content: '',
-  isStreaming: false,
-})
 
 export function useQuery() {
   const { session } = useAuth()
-  const [state, setState] = useState<QueryState>({
-    isLoading: false,
-    modelStates: {} as Record<ModelId, ModelState>,
-    synthesis: '',
-    isSynthesizing: false,
-    agreementScore: null,
-    verdict: null,
-    queryId: null,
-    error: null,
-  })
+  const [state, setState] = useState<QueryState>(emptyState)
 
   const abortRef = useRef<AbortController | null>(null)
 
@@ -49,18 +26,14 @@ export function useQuery() {
 
       const initModelStates = {} as Record<ModelId, ModelState>
       selectedModels.forEach((m) => {
-        initModelStates[m] = { ...initialModelState(), isStreaming: true }
+        initModelStates[m] = { content: '', isStreaming: true }
       })
 
       setState({
+        ...emptyState(),
         isLoading: true,
         modelStates: initModelStates,
-        synthesis: '',
-        isSynthesizing: false,
-        agreementScore: null,
-        verdict: null,
-        queryId: null,
-        error: null,
+        meta: { ...emptyMeta(), startedAt: Date.now() },
       })
 
       try {
@@ -78,126 +51,82 @@ export function useQuery() {
           signal: abortRef.current.signal,
         })
 
+        if (res.status === 429 || res.status === 503) {
+          const wait = numHeader(res, 'retry-after')
+          const info = (await res.json().catch(() => null)) as { error?: string; code?: string } | null
+          // A daily-capacity, busy or paused refusal carries its own plain-English message: show that, not a countdown.
+          if (info?.code && ['daily_capacity', 'ip_daily_cap', 'busy', 'demo_paused', 'too_many_streams'].includes(info.code) && info.error) {
+            setState((s) => ({
+              ...s,
+              isLoading: false,
+              modelStates: {} as Record<ModelId, ModelState>,
+              error: info.error as string,
+              retryAfterSec: null,
+              meta: { ...s.meta, finishedAt: Date.now() },
+            }))
+            return
+          }
+          if (res.status === 503) {
+            // The server is restarting (graceful shutdown) or the sign-in service is down: say so plainly.
+            setState((s) => ({ ...s, isLoading: false, modelStates: {} as Record<ModelId, ModelState>, error: info?.error ?? 'The service is unavailable right now. Please try again in a moment.', retryAfterSec: null, meta: { ...s.meta, finishedAt: Date.now() } }))
+            return
+          }
+          setState((s) => ({
+            ...s,
+            isLoading: false,
+            modelStates: {} as Record<ModelId, ModelState>,
+            error: 'Rate limit reached.',
+            retryAfterSec: wait,
+            meta: { ...s.meta, remaining: 0, limit: numHeader(res, 'ratelimit-limit'), finishedAt: Date.now() },
+          }))
+          return
+        }
         if (!res.ok || !res.body) throw new Error('Stream failed')
+
+        const cacheHeader = res.headers.get('x-cache')
+        setState((s) => ({
+          ...s,
+          meta: {
+            ...s.meta,
+            cache: cacheHeader === 'HIT' || cacheHeader === 'MISS' || cacheHeader === 'BYPASS' || cacheHeader === 'COALESCED' ? cacheHeader : null,
+            remaining: numHeader(res, 'ratelimit-remaining'),
+            limit: numHeader(res, 'ratelimit-limit'),
+          },
+        }))
 
         const reader = res.body.getReader()
         const decoder = new TextDecoder()
-        let buffer = ''
+        const parser = new SseParser()
 
         while (true) {
           const { done, value } = await reader.read()
           if (done) break
-
-          buffer += decoder.decode(value, { stream: true })
-          const lines = buffer.split('\n\n')
-          buffer = lines.pop() ?? ''
-
-          for (const line of lines) {
-            if (!line.startsWith('data: ')) continue
-            try {
-              const chunk: StreamChunk = JSON.parse(line.slice(6))
-              handleChunk(chunk)
-            } catch {}
+          for (const chunk of parser.push(decoder.decode(value, { stream: true }))) {
+            setState((s) => applyChunk(s, chunk))
           }
         }
 
-        setState((s) => ({ ...s, isLoading: false, isSynthesizing: false }))
+        setState((s) => ({
+          ...s,
+          isLoading: false,
+          isSynthesizing: false,
+          meta: { ...s.meta, finishedAt: s.meta.finishedAt ?? Date.now() },
+        }))
       } catch (err) {
         if ((err as Error).name === 'AbortError') return
         setState((s) => ({
           ...s,
           isLoading: false,
           error: (err as Error).message,
+          meta: { ...s.meta, finishedAt: Date.now() },
         }))
       }
     },
     [session]
   )
 
-  function handleChunk(chunk: StreamChunk) {
-    switch (chunk.type) {
-      case 'response_chunk':
-        if (!chunk.modelId) break
-        setState((s) => ({
-          ...s,
-          modelStates: {
-            ...s.modelStates,
-            [chunk.modelId!]: {
-              ...s.modelStates[chunk.modelId!],
-              content: (s.modelStates[chunk.modelId!]?.content ?? '') + (chunk.content ?? ''),
-              isStreaming: true,
-            },
-          },
-        }))
-        break
-
-      case 'error':
-        if (!chunk.modelId) break
-        setState((s) => ({
-          ...s,
-          modelStates: {
-            ...s.modelStates,
-            [chunk.modelId!]: {
-              ...s.modelStates[chunk.modelId!],
-              isStreaming: false,
-              error: chunk.content,
-            },
-          },
-        }))
-        break
-
-      case 'agreement':
-        setState((s) => {
-          const updated = { ...s.modelStates }
-          Object.keys(updated).forEach((k) => {
-            updated[k as ModelId] = { ...updated[k as ModelId], isStreaming: false }
-          })
-          return {
-            ...s,
-            modelStates: updated,
-            agreementScore: chunk.agreement ?? null,
-            isSynthesizing: true,
-          }
-        })
-        break
-
-      case 'synthesis_chunk':
-        setState((s) => ({
-          ...s,
-          synthesis: s.synthesis + (chunk.content ?? ''),
-          isSynthesizing: true,
-        }))
-        break
-
-      case 'verdict':
-        setState((s) => ({
-          ...s,
-          verdict: chunk.verdict ?? null,
-        }))
-        break
-
-      case 'done':
-        setState((s) => ({
-          ...s,
-          isLoading: false,
-          isSynthesizing: false,
-          queryId: chunk.queryId ?? null,
-        }))
-        break
-    }
-  }
-
   const reset = useCallback(() => {
-    setState({
-      isLoading: false,
-      modelStates: {} as Record<ModelId, ModelState>,
-      synthesis: '',
-      isSynthesizing: false,
-      agreementScore: null,
-      verdict: null,
-      queryId: null,
-      error: null,
-    })
+    setState(emptyState())
   }, [])
 
   return { ...state, runQuery, reset }

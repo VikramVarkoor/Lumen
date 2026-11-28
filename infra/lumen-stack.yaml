@@ -1,0 +1,344 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Lumen on one EC2 instance (Docker: app, Redis, nginx) behind CloudFront, deployed from GitHub Actions through
+  OIDC and AWS Systems Manager. No SSH, no access keys, no load balancer, no NAT gateway, no Secrets Manager.
+  Every resource is tagged Project=lumen. Deleting this stack removes all of it (see teardown.sh for the rest).
+
+Parameters:
+  GitHubOwner: { Type: String, Default: VikramVarkoor }
+  GitHubRepo: { Type: String, Default: lumen }
+  InstanceType:
+    Type: String
+    Default: t3.small
+    AllowedValues: [t3.micro, t3.small]
+    Description: Both are Free-plan eligible. t3.small (2 GB) is needed for a deploy, when two app containers overlap.
+  VolumeGiB: { Type: Number, Default: 20, MinValue: 8, MaxValue: 30 }
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  CloudFrontPrefixListId:
+    Type: String
+    AllowedPattern: '^pl-[0-9a-f]+$'
+    Description: The AWS-managed prefix list com.amazonaws.global.cloudfront.origin-facing in this Region (bootstrap.sh looks it up).
+  OriginVerifySecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: A random value CloudFront adds to every request and nginx requires. Also stored in SSM /lumen/secrets/ORIGIN_VERIFY_SECRET.
+  CreateOidcProvider:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Set to false if this account already has a GitHub OIDC provider (only one is allowed per account).
+
+Conditions:
+  MakeOidc: !Equals [!Ref CreateOidcProvider, 'true']
+  IsUsEast1: !Equals [!Ref 'AWS::Region', us-east-1]
+
+Resources:
+  # ---------------------------------------------------------------------------------------------- GitHub -> AWS
+  GitHubOidc:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeOidc
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+      Tags: [{ Key: Project, Value: lumen }]
+
+  # Can push an image to the one repository, and nothing else. Only the deploy workflow on main may assume it.
+  BuildRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: lumen-gha-build
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - MakeOidc
+                - !Ref GitHubOidc
+                - !Sub 'arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                'token.actions.githubusercontent.com:aud': sts.amazonaws.com
+                'token.actions.githubusercontent.com:sub': !Sub 'repo:${GitHubOwner}/${GitHubRepo}:ref:refs/heads/main'
+                'token.actions.githubusercontent.com:job_workflow_ref': !Sub '${GitHubOwner}/${GitHubRepo}/.github/workflows/deploy.yml@refs/heads/main'
+      Policies:
+        - PolicyName: push-one-repository
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - { Effect: Allow, Action: ecr:GetAuthorizationToken, Resource: '*' }
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:InitiateLayerUpload
+                  - ecr:UploadLayerPart
+                  - ecr:CompleteLayerUpload
+                  - ecr:PutImage
+                  - ecr:DescribeImages
+                Resource: !GetAtt Repository.Arn
+      Tags: [{ Key: Project, Value: lumen }]
+
+  # Can start the one deploy document on instances tagged Project=lumen, and read how it went. Needs the
+  # GitHub environment "production" (which is where "only from main" is enforced on the GitHub side).
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: lumen-gha-deploy
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - MakeOidc
+                - !Ref GitHubOidc
+                - !Sub 'arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                'token.actions.githubusercontent.com:aud': sts.amazonaws.com
+                'token.actions.githubusercontent.com:sub': !Sub 'repo:${GitHubOwner}/${GitHubRepo}:environment:production'
+                'token.actions.githubusercontent.com:job_workflow_ref': !Sub '${GitHubOwner}/${GitHubRepo}/.github/workflows/deploy.yml@refs/heads/main'
+      Policies:
+        - PolicyName: run-the-deploy-document
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ssm:SendCommand
+                Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:document/lumen-deploy'
+              - Effect: Allow
+                Action: ssm:SendCommand
+                Resource: !Sub 'arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:instance/*'
+                Condition:
+                  StringEquals: { 'ssm:resourceTag/Project': lumen }
+              - Effect: Allow
+                Action: [ssm:GetCommandInvocation, ssm:ListCommandInvocations]
+                Resource: '*'
+      Tags: [{ Key: Project, Value: lumen }]
+
+  # ---------------------------------------------------------------------------------------------- images
+  Repository:
+    Type: AWS::ECR::Repository
+    DeletionPolicy: Delete
+    Properties:
+      RepositoryName: lumen
+      ImageTagMutability: IMMUTABLE        # a tag is a commit hash: once pushed it can never be overwritten
+      EmptyOnDelete: true
+      ImageScanningConfiguration: { ScanOnPush: true }
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {"rules":[{"rulePriority":1,"description":"keep the 5 newest images (live, previous, and spares for rollback)","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":5},"action":{"type":"expire"}}]}
+      Tags: [{ Key: Project, Value: lumen }]
+
+  # ---------------------------------------------------------------------------------------------- the instance
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: lumen-instance
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - { Effect: Allow, Principal: { Service: ec2.amazonaws.com }, Action: sts:AssumeRole }
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]   # lets Systems Manager reach the instance (no SSH)
+      Policies:
+        - PolicyName: pull-images-and-read-lumen-settings
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - { Effect: Allow, Action: ecr:GetAuthorizationToken, Resource: '*' }
+              - Effect: Allow
+                Action: [ecr:BatchGetImage, ecr:GetDownloadUrlForLayer, ecr:BatchCheckLayerAvailability]
+                Resource: !GetAtt Repository.Arn
+              - Effect: Allow
+                Action: [ssm:GetParametersByPath, ssm:GetParameters, ssm:GetParameter]
+                Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/lumen/*'
+              - Effect: Allow
+                Action: kms:Decrypt
+                Resource: '*'
+                Condition:
+                  StringEquals: { 'kms:ViaService': !Sub 'ssm.${AWS::Region}.amazonaws.com' }   # only for reading SecureString settings
+      Tags: [{ Key: Project, Value: lumen }]
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: lumen-instance
+      Roles: [!Ref InstanceRole]
+
+  # Port 80 from CloudFront only. No port 22, nothing open to the internet. Outbound: HTTPS only.
+  InstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: lumen-instance
+      GroupDescription: Lumen instance - HTTP from CloudFront only, HTTPS out
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, SourcePrefixListId: !Ref CloudFrontPrefixListId, Description: CloudFront origin-facing }
+      SecurityGroupEgress:
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0, Description: 'HTTPS out (models, Supabase, ECR, Systems Manager, GitHub)' }
+      Tags: [{ Key: Project, Value: lumen }]
+
+  Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref InstanceProfile
+      SecurityGroupIds: [!GetAtt InstanceSecurityGroup.GroupId]
+      Monitoring: false
+      MetadataOptions:
+        HttpTokens: required            # IMDSv2 only
+        HttpPutResponseHopLimit: 1      # a container cannot reach the instance's credentials
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: { VolumeType: gp3, VolumeSize: !Ref VolumeGiB, Encrypted: true, DeleteOnTermination: true }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y docker
+          mkdir -p /usr/local/lib/docker/cli-plugins /opt/lumen
+          curl -fsSL -o /usr/local/lib/docker/cli-plugins/docker-compose https://github.com/docker/compose/releases/download/v5.8.0/docker-compose-linux-x86_64
+          echo "b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6  /usr/local/lib/docker/cli-plugins/docker-compose" | sha256sum -c -
+          chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+          cat > /etc/docker/daemon.json <<'JSON'
+          {"log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"},"live-restore":true,"no-new-privileges":true}
+          JSON
+          # a little swap so a deploy (two app containers briefly) cannot run the instance out of memory
+          if [ ! -f /swapfile ]; then fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab; fi
+          systemctl enable --now docker
+          chmod 700 /opt/lumen
+      Tags:
+        - { Key: Name, Value: lumen }
+        - { Key: Project, Value: lumen }
+
+  # A fixed address, so CloudFront's origin name does not change if the instance is stopped and started.
+  ElasticIp:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref Instance
+      Tags: [{ Key: Project, Value: lumen }]
+
+  # ---------------------------------------------------------------------------------------------- how a deploy runs
+  DeployDocument:
+    Type: AWS::SSM::Document
+    Properties:
+      Name: lumen-deploy
+      DocumentType: Command
+      DocumentFormat: YAML
+      Content:
+        schemaVersion: '2.2'
+        description: Deploy (or roll back) Lumen on the instance. The scripts are fetched from the public repository at the exact commit being deployed.
+        parameters:
+          ImageTag:
+            type: String
+            description: The commit hash, which is also the image tag.
+            allowedPattern: '^[a-f0-9]{40}$'
+          Mode:
+            type: String
+            default: deploy
+            allowedValues: [deploy, rollback]
+        mainSteps:
+          - action: aws:downloadContent
+            name: fetchScripts
+            inputs:
+              sourceType: GitHub
+              sourceInfo: !Sub '{"owner":"${GitHubOwner}","repository":"${GitHubRepo}","path":"deploy","getOptions":"commitID:{{ ImageTag }}"}'
+              destinationPath: /opt/lumen/src
+          - action: aws:runShellScript
+            name: run
+            inputs:
+              timeoutSeconds: '600'
+              runCommand:
+                - set -euo pipefail
+                - export AWS_REGION=${AWS::Region}
+                - !Sub 'export ECR_REPO=${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/lumen'
+                - 'if [ "{{ Mode }}" = rollback ]; then bash /opt/lumen/src/deploy.sh rollback; else bash /opt/lumen/src/deploy.sh deploy {{ ImageTag }}; fi'
+      Tags: [{ Key: Project, Value: lumen }]
+
+  # ---------------------------------------------------------------------------------------------- HTTPS in front
+  # Forward every viewer header (Authorization, Content-Type, Origin) plus the protocol CloudFront saw; no cookies are
+  # used by the app, and none are forwarded. Nothing is cached for the app itself.
+  OriginRequestPolicy:
+    Type: AWS::CloudFront::OriginRequestPolicy
+    Properties:
+      OriginRequestPolicyConfig:
+        Name: lumen-origin-request
+        HeadersConfig:
+          HeaderBehavior: allViewerAndWhitelistCloudFront
+          Headers: [CloudFront-Forwarded-Proto]
+        CookiesConfig: { CookieBehavior: none }
+        QueryStringsConfig: { QueryStringBehavior: all }
+
+  ResponseHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: lumen-security-headers
+        SecurityHeadersConfig:
+          StrictTransportSecurity: { AccessControlMaxAgeSec: 63072000, IncludeSubdomains: true, Preload: false, Override: false }
+          ContentTypeOptions: { Override: false }
+          FrameOptions: { FrameOption: DENY, Override: false }
+          ReferrerPolicy: { ReferrerPolicy: strict-origin-when-cross-origin, Override: false }
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: lumen
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_All
+        Origins:
+          - Id: instance
+            DomainName: !Join
+              - ''
+              - - ec2-
+                - !Join ['-', !Split ['.', !Ref ElasticIp]]
+                - '.'
+                - !If [IsUsEast1, compute-1.amazonaws.com, !Sub '${AWS::Region}.compute.amazonaws.com']
+            CustomOriginConfig:
+              HTTPPort: 80
+              OriginProtocolPolicy: http-only      # CloudFront to the instance is plain HTTP, limited to CloudFront's addresses and checked with the secret header
+              OriginReadTimeout: 60
+              OriginKeepaliveTimeout: 5
+            OriginCustomHeaders:
+              - { HeaderName: X-Origin-Verify, HeaderValue: !Ref OriginVerifySecret }
+        DefaultCacheBehavior:
+          TargetOriginId: instance
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad          # AWS-managed "CachingDisabled"
+          OriginRequestPolicyId: !Ref OriginRequestPolicy
+          ResponseHeadersPolicyId: !Ref ResponseHeadersPolicy
+          Compress: false                                                # never compress: a streamed answer must go out as it is produced
+        CacheBehaviors:
+          - PathPattern: /_next/static/*
+            TargetOriginId: instance
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6          # AWS-managed "CachingOptimized": built files never change under the same name
+            ResponseHeadersPolicyId: !Ref ResponseHeadersPolicy
+            Compress: true
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+      Tags: [{ Key: Project, Value: lumen }]
+
+Outputs:
+  PublicUrl: { Value: !Sub 'https://${Distribution.DomainName}' }
+  DistributionDomain: { Value: !GetAtt Distribution.DomainName }
+  InstanceId: { Value: !Ref Instance }
+  EcrRepoUri: { Value: !Sub '${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/lumen' }
+  BuildRoleArn: { Value: !GetAtt BuildRole.Arn }
+  DeployRoleArn: { Value: !GetAtt DeployRole.Arn }

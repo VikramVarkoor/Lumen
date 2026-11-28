@@ -1,0 +1,13 @@
+{
+ "target": "127.0.0.1:3401",
+ "connections_opened": 30,
+ "streams_live_when_closed": 30,
+ "open_streams_just_before_close": 30.0,
+ "open_streams_after": 0.0,
+ "client_disconnects_counted": 30.0,
+ "ms_until_app_noticed_all_disconnects": 40,
+ "ms_until_open_streams_reached_zero": 40,
+ "answers_that_ran_to_the_end_anyway": 0.0,
+ "answers_stored_in_cache": 0.0,
+ "requests_ended_as_aborted": 30.0
+}

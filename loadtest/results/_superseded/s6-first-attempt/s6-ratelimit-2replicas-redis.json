@@ -1,0 +1,327 @@
+{
+ "name": "s6-ratelimit-2replicas-redis",
+ "colima": {
+  "cpus": 4,
+  "memory_gib": 6.0,
+  "docker_visible_cpus": 4,
+  "docker_visible_memory_gib": 5.77,
+  "colima_list_line": "default    Running    aarch64    4       6GiB      100GiB    docker"
+ },
+ "env": {
+  "colima": {
+   "cpus": 4,
+   "memory_gib": 6.0,
+   "docker_visible_cpus": 4,
+   "docker_visible_memory_gib": 5.77,
+   "colima_list_line": "default    Running    aarch64    4       6GiB      100GiB    docker"
+  },
+  "host": {
+   "cpus": 8,
+   "memory_gib": 8.0,
+   "os": "Darwin 25.6.0"
+  },
+  "images": {
+   "k6": "grafana/k6:0.54.0",
+   "nginx": "nginx:1.27-alpine",
+   "redis": "redis:7-alpine",
+   "node": "v22.23.5"
+  },
+  "docker": "29.5.2",
+  "measured_at": "2026-11-22T19:56:02+04:00",
+  "models": "MOCKED (MOCK_UPSTREAM=1): these results measure Lumen's own overhead, not model speed"
+ },
+ "k6": {
+  "name": "s6-ratelimit-2replicas-redis",
+  "colima": {
+   "cpus": "4",
+   "mem_gib": "6.0"
+  },
+  "run_id": "1795364991",
+  "duration_s": 20,
+  "metrics": {
+   "lt_dur": {
+    "avg": 30.24616056399999,
+    "min": 0.372569,
+    "med": 4.35118,
+    "p(90)": 10.0092557,
+    "p(95)": 31.32982974999976,
+    "p(99)": 684.15423362,
+    "max": 724.471073,
+    "count": 1000
+   },
+   "vus_max": {
+    "value": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lt_status{status:429}": {
+    "count": 964,
+    "rate": 48.21726645846697
+   },
+   "lt_dur{status:200}": {
+    "med": 672.716484,
+    "p(90)": 691.747369,
+    "p(95)": 703.0300535,
+    "p(99)": 718.66708985,
+    "max": 724.471073,
+    "count": 36,
+    "avg": 675.5894052222222,
+    "min": 655.672576
+   },
+   "lt_dur{status:429}": {
+    "p(90)": 7.700359700000001,
+    "p(95)": 11.192654649999998,
+    "p(99)": 54.00802483999988,
+    "max": 182.036715,
+    "count": 964,
+    "avg": 6.146205369294603,
+    "min": 0.372569,
+    "med": 4.2398375
+   },
+   "http_req_failed": {
+    "rate": 0.964,
+    "passes": 964,
+    "fails": 36
+   },
+   "data_sent": {
+    "rate": 13199.226603449015,
+    "count": 263890
+   },
+   "iteration_duration": {
+    "avg": 30.82475356799999,
+    "min": 2.092087,
+    "med": 4.8014575,
+    "p(90)": 10.6205082,
+    "p(95)": 37.916683949999985,
+    "p(99)": 684.75835588,
+    "max": 728.001684,
+    "count": 1000
+   },
+   "lt_status": {
+    "count": 1000,
+    "rate": 50.01791126396989
+   },
+   "checks": {
+    "rate": 1,
+    "passes": 1000,
+    "fails": 0
+   },
+   "iterations": {
+    "count": 1000,
+    "rate": 50.01791126396989
+   },
+   "http_req_sending": {
+    "p(90)": 0.0781482,
+    "p(95)": 0.11341564999999995,
+    "p(99)": 0.4976060199999995,
+    "max": 3.168133,
+    "count": 1000,
+    "avg": 0.06243575399999998,
+    "min": 0.014554,
+    "med": 0.0405265
+   },
+   "http_req_tls_handshaking": {
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 0,
+    "count": 1000,
+    "avg": 0,
+    "min": 0
+   },
+   "data_received": {
+    "count": 631400,
+    "rate": 31581.30917207059
+   },
+   "http_req_blocked": {
+    "p(90)": 0.17723590000000003,
+    "p(95)": 0.2723964999999997,
+    "p(99)": 0.6746894099999986,
+    "max": 6.686243,
+    "count": 1000,
+    "avg": 0.06123271800000012,
+    "min": 0.002426,
+    "med": 0.013904
+   },
+   "http_reqs": {
+    "count": 1000,
+    "rate": 50.01791126396989
+   },
+   "lt_status{status:200}": {
+    "count": 36,
+    "rate": 1.800644805502916
+   },
+   "http_req_connecting": {
+    "p(90)": 0.009493900000002106,
+    "p(95)": 0.19463419999999998,
+    "p(99)": 0.4063353499999999,
+    "max": 6.617192,
+    "count": 1000,
+    "avg": 0.03492096,
+    "min": 0,
+    "med": 0
+   },
+   "http_req_duration": {
+    "min": 0.372569,
+    "med": 4.35118,
+    "p(90)": 10.0092557,
+    "p(95)": 31.32982974999976,
+    "p(99)": 684.15423362,
+    "max": 724.471073,
+    "count": 1000,
+    "avg": 30.24616056399999
+   },
+   "vus": {
+    "min": 0,
+    "max": 15,
+    "value": 4
+   },
+   "http_req_duration{expected_response:true}": {
+    "min": 655.672576,
+    "med": 672.716484,
+    "p(90)": 691.747369,
+    "p(95)": 703.0300535,
+    "p(99)": 718.66708985,
+    "max": 724.471073,
+    "count": 36,
+    "avg": 675.5894052222222
+   },
+   "http_req_waiting": {
+    "p(99)": 50.48538965999992,
+    "max": 178.862218,
+    "count": 1000,
+    "avg": 6.119609501000004,
+    "min": 0,
+    "med": 4.1199955,
+    "p(90)": 7.889781600000001,
+    "p(95)": 11.929169299999991
+   },
+   "http_req_receiving": {
+    "min": 0.03039,
+    "med": 0.12797799999999998,
+    "p(90)": 0.340621,
+    "p(95)": 0.8294043999999952,
+    "p(99)": 668.9163965099999,
+    "max": 684.943157,
+    "count": 1000,
+    "avg": 24.064115308999988
+   }
+  },
+  "kind": "s4-ratelimit",
+  "base": "http://nginx:80",
+  "rate": 50,
+  "user": "rl-shared"
+ },
+ "replica_metric_deltas": {
+  "app1": {
+   "lumen_requests_total{outcome=\"rejected_rate_limit\"}": 481.0,
+   "lumen_requests_total{outcome=\"ok\"}": 19.0,
+   "lumen_request_duration_ms_count": 500.0,
+   "lumen_cache_total{result=\"miss\"}": 19.0,
+   "lumen_cache_total{result=\"stored\"}": 19.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"metrics_ip\"}": 1.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"ip_pre\"}": 500.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"key\"}": 19.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"rejected\",tier=\"key\"}": 481.0,
+   "lumen_client_disconnects_total": 0.0,
+   "lumen_singleflight_total{result=\"leader\"}": 19.0,
+   "lumen_redis_breaker_open_total": 0.0,
+   "gauges_after": {
+    "lumen_inflight_streams": 0.0,
+    "lumen_singleflight_waiting": 0.0,
+    "lumen_draining": 0.0
+   }
+  },
+  "app2": {
+   "lumen_requests_total{outcome=\"rejected_rate_limit\"}": 483.0,
+   "lumen_requests_total{outcome=\"ok\"}": 17.0,
+   "lumen_request_duration_ms_count": 500.0,
+   "lumen_cache_total{result=\"miss\"}": 17.0,
+   "lumen_cache_total{result=\"stored\"}": 17.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"metrics_ip\"}": 1.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"ip_pre\"}": 500.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"key\"}": 17.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"rejected\",tier=\"key\"}": 483.0,
+   "lumen_client_disconnects_total": 0.0,
+   "lumen_singleflight_total{result=\"leader\"}": 17.0,
+   "lumen_redis_breaker_open_total": 0.0,
+   "gauges_after": {
+    "lumen_inflight_streams": 0.0,
+    "lumen_singleflight_waiting": 0.0,
+    "lumen_draining": 0.0
+   }
+  }
+ },
+ "container_resources": {
+  "nginx": {
+   "cpu_peak_pct": 2.95,
+   "cpu_avg_pct": 1.6,
+   "mem_peak_mib": 10.09,
+   "samples": 10,
+   "mem_first_mib": 9.867,
+   "mem_last_mib": 9.883,
+   "cpu_steady_avg_pct": 1.4
+  },
+  "redis": {
+   "cpu_peak_pct": 2.17,
+   "cpu_avg_pct": 1.4,
+   "mem_peak_mib": 4.148,
+   "samples": 10,
+   "mem_first_mib": 4.125,
+   "mem_last_mib": 4.148,
+   "cpu_steady_avg_pct": 1.3
+  },
+  "app2": {
+   "cpu_peak_pct": 46.42,
+   "cpu_avg_pct": 18.9,
+   "mem_peak_mib": 101.3,
+   "samples": 10,
+   "mem_first_mib": 76.29,
+   "mem_last_mib": 98.23,
+   "cpu_steady_avg_pct": 16.2
+  },
+  "app1": {
+   "cpu_peak_pct": 35.65,
+   "cpu_avg_pct": 17.9,
+   "mem_peak_mib": 97.12,
+   "samples": 10,
+   "mem_first_mib": 71.43,
+   "mem_last_mib": 97.12,
+   "cpu_steady_avg_pct": 15.3
+  },
+  "k6": {
+   "cpu_peak_pct": 9.87,
+   "cpu_avg_pct": 7.0,
+   "mem_peak_mib": 38.14,
+   "samples": 9,
+   "mem_first_mib": 32.91,
+   "mem_last_mib": 38.02,
+   "cpu_steady_avg_pct": 7.2
+  }
+ },
+ "extra": {
+  "host": {
+   "before": {
+    "swap_used_mb": 12147.38,
+    "swap_total_mb": 13312.0,
+    "memory_free_pct": 29,
+    "load_avg_1_5_15": [
+     "12.25",
+     "10.05",
+     "7.55"
+    ]
+   },
+   "after": {
+    "swap_used_mb": 12501.81,
+    "swap_total_mb": 13312.0,
+    "memory_free_pct": 28,
+    "load_avg_1_5_15": [
+     "9.21",
+     "9.50",
+     "7.42"
+    ]
+   }
+  }
+ }
+}

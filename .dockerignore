@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.DS_Store
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+supabase
+loadtest

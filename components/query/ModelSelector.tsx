@@ -13,7 +13,7 @@ export function ModelSelector({ selected, onChange, disabled }: ModelSelectorPro
   return (
     <div className="model-selector">
       <p className="selector-label">Models</p>
-      <div className="model-pills">
+      <div className="model-pills" role="group" aria-label="Models to ask">
         {MODELS.map((model) => {
           const isOn = selected.has(model.id)
           return (
@@ -21,14 +21,13 @@ export function ModelSelector({ selected, onChange, disabled }: ModelSelectorPro
               key={model.id}
               onClick={() => onChange(model.id)}
               disabled={disabled}
+              aria-pressed={isOn}
               className={`model-pill ${isOn ? 'active' : ''}`}
               style={
-                isOn
-                  ? {
-                      '--pill-color': model.color,
-                      '--pill-accent': model.accentColor,
-                    } as React.CSSProperties
-                  : {}
+                {
+                  '--pill-color': model.color,
+                  '--pill-accent': model.accentColor,
+                } as React.CSSProperties
               }
             >
               <span className="pill-dot" />

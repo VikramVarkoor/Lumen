@@ -1,3 +1,13 @@
 node_modules
 node_modules/
 .next/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+
+# raw local test output (the summaries in docs/ are what gets committed)
+abuse/results/
+loadtest/results/prof/
+*.cpuprofile

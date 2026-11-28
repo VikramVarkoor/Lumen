@@ -1,0 +1,65 @@
+# nginx in front of the app on the instance. (ORIGIN_VERIFY_SECRET is filled in when the container starts.)
+# This file is included inside nginx's http { } block.
+server_tokens off;
+
+# Everything the app should be shielded from before it ever sees a request:
+#   - bodies bigger than a question can be are cut off here (the app enforces the same limit again)
+#   - a client that is slow to send headers or a body is dropped (slow-connection attacks)
+#   - a ceiling on simultaneous requests in total, and a smaller one per visitor
+limit_conn_zone $server_name zone=all_conns:1m;
+
+# Who the visitor is. The connection itself comes from CloudFront, so counting by it would lump real people together.
+# CloudFront APPENDS the visitor's address to X-Forwarded-For, so the LAST entry is the one it vouches for; anything
+# before it was typed by the client and is ignored. (Only CloudFront can get here: see the origin secret below.)
+map $http_x_forwarded_for $visitor_addr {
+    "~(?<last_hop>[^,\s]+)\s*$"  $last_hop;
+    default                      $remote_addr;
+}
+limit_conn_zone $visitor_addr zone=per_visitor:2m;
+
+include /etc/nginx/active/upstream.conf;     # defines "upstream lumen { server app-blue:3000; }" or app-green
+
+server {
+    listen 80 default_server;
+
+    client_max_body_size 64k;
+    client_header_timeout 10s;
+    client_body_timeout 10s;
+    keepalive_timeout 30s;
+    send_timeout 30s;
+    large_client_header_buffers 4 8k;
+    limit_conn all_conns 300;
+    # One address cannot hold more than a tenth of that, which is what stops a single slow-body sender (one byte a second
+    # restarts the body timer for ever) from filling the server. 30 leaves room for a first page load's many files.
+    # It does not stop an attacker with many addresses.
+    limit_conn per_visitor 30;
+    limit_conn_status 429;
+    # After refusing a request, do not linger reading the rest of its body.
+    lingering_time 5s;
+    lingering_timeout 2s;
+
+    # No access log: it would hold visitors' addresses and URLs for no benefit. Errors are still logged.
+    access_log off;
+    error_log /var/log/nginx/error.log warn;
+
+    location / {
+        # Only requests that came through CloudFront carry this header. Anything that reaches the instance directly
+        # (a scan, a mistake in the security group) is refused here.
+        if ($http_x_origin_verify != "${ORIGIN_VERIFY_SECRET}") { return 403; }
+
+        proxy_pass http://lumen;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $http_cloudfront_forwarded_proto;
+        # Never forward the origin secret on to the app.
+        proxy_set_header X-Origin-Verify "";
+
+        proxy_buffering off;         # streamed answers must not be held back; a closed tab must reach the app
+        proxy_cache off;
+        proxy_read_timeout 120s;
+        proxy_send_timeout 30s;
+        proxy_connect_timeout 5s;
+    }
+}

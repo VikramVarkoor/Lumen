@@ -7,13 +7,23 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:ci": "REQUIRE_REDIS=1 vitest run",
+    "test:redis:up": "docker compose -f docker-compose.test.yml up -d --wait",
+    "test:redis:down": "docker compose -f docker-compose.test.yml down",
+    "loadtest": "bash loadtest/run.sh all"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
     "@google/generative-ai": "^0.24.0",
     "@supabase/supabase-js": "^2.49.0",
     "groq-sdk": "^1.1.2",
+    "gsap": "^3.15.1",
+    "ioredis": "^6.0.0",
+    "lenis": "^1.3.27",
     "next": "^15.2.0",
     "openai": "^4.87.0",
     "react": "^19.0.0",
@@ -23,6 +33,8 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.1",
+    "yaml": "^2.9.1"
   }
 }

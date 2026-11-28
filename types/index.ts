@@ -17,21 +17,21 @@ export const MODELS: ModelConfig[] = [
   {
     id: 'claude-sonnet-4-20250514',
     provider: 'anthropic',
-    name: 'Llama 3.3 70B',
+    name: 'GPT-OSS 120B',
     color: '#D4956A',
     accentColor: '#F5C49A',
   },
   {
     id: 'gpt-4o',
     provider: 'openai',
-    name: 'Qwen 3 32B',
+    name: 'Qwen 3.8 27B',
     color: '#74AA9C',
     accentColor: '#A8D5CC',
   },
   {
     id: 'gemini-2.0-flash',
     provider: 'google',
-    name: 'GPT-OSS 120B',
+    name: 'Gemini Flash Lite',
     color: '#7B9FE0',
     accentColor: '#B0C9F5',
   },
@@ -78,7 +78,7 @@ export interface QueryResult {
 }
 
 export interface StreamChunk {
-  type: 'response_chunk' | 'synthesis_chunk' | 'agreement' | 'verdict' | 'error' | 'done'
+  type: 'response_chunk' | 'synthesis_chunk' | 'agreement' | 'verdict' | 'error' | 'done' | 'notice'
   modelId?: ModelId
   content?: string
   agreement?: AgreementScore

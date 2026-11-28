@@ -1,0 +1,327 @@
+{
+ "name": "s6-ratelimit-2replicas-redis",
+ "colima": {
+  "cpus": 4,
+  "memory_gib": 6.0,
+  "docker_visible_cpus": 4,
+  "docker_visible_memory_gib": 5.77,
+  "colima_list_line": "default    Running    aarch64    4       6GiB      100GiB    docker"
+ },
+ "env": {
+  "colima": {
+   "cpus": 4,
+   "memory_gib": 6.0,
+   "docker_visible_cpus": 4,
+   "docker_visible_memory_gib": 5.77,
+   "colima_list_line": "default    Running    aarch64    4       6GiB      100GiB    docker"
+  },
+  "host": {
+   "cpus": 8,
+   "memory_gib": 8.0,
+   "os": "Darwin 25.6.0"
+  },
+  "images": {
+   "k6": "grafana/k6:0.54.0",
+   "nginx": "nginx:1.27-alpine",
+   "redis": "redis:7-alpine",
+   "node": "v22.23.5"
+  },
+  "docker": "29.5.2",
+  "measured_at": "2026-11-22T20:38:19+04:00",
+  "models": "MOCKED (MOCK_UPSTREAM=1): these results measure Lumen's own overhead, not model speed"
+ },
+ "k6": {
+  "name": "s6-ratelimit-2replicas-redis",
+  "colima": {
+   "cpus": "4",
+   "mem_gib": "6.0"
+  },
+  "run_id": "1795365853",
+  "duration_s": 20,
+  "metrics": {
+   "http_reqs": {
+    "count": 1000,
+    "rate": 50.29740243702032
+   },
+   "http_req_sending": {
+    "avg": 0.053907436999999975,
+    "min": 0.012131,
+    "med": 0.036651500000000004,
+    "p(90)": 0.0716601,
+    "p(95)": 0.09983329999999992,
+    "p(99)": 0.33972100999999966,
+    "max": 2.890315,
+    "count": 1000
+   },
+   "iteration_duration": {
+    "count": 1000,
+    "avg": 25.376524639000014,
+    "min": 1.858792,
+    "med": 4.2633779999999994,
+    "p(90)": 8.833190900000002,
+    "p(95)": 12.89996435,
+    "p(99)": 685.65488765,
+    "max": 731.442083
+   },
+   "lt_status": {
+    "count": 1000,
+    "rate": 50.29740243702032
+   },
+   "http_req_waiting": {
+    "min": 1.603124,
+    "med": 3.6813665,
+    "p(90)": 7.122257,
+    "p(95)": 8.888205249999999,
+    "p(99)": 17.550200549999982,
+    "max": 41.57357,
+    "count": 1000,
+    "avg": 4.593486560999997
+   },
+   "http_req_duration{expected_response:true}": {
+    "p(95)": 715.1487225,
+    "p(99)": 726.31206879,
+    "max": 729.793968,
+    "count": 30,
+    "avg": 682.3369775666666,
+    "min": 656.928264,
+    "med": 679.1945565,
+    "p(90)": 708.5383773
+   },
+   "lt_status{status:200}": {
+    "rate": 1.5089220731106094,
+    "count": 30
+   },
+   "http_req_connecting": {
+    "max": 14.753185,
+    "count": 1000,
+    "avg": 0.036768133,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0.007748100000001718,
+    "p(95)": 0.19353189999999995,
+    "p(99)": 0.3652275399999999
+   },
+   "lt_dur{status:200}": {
+    "avg": 682.3369775666666,
+    "min": 656.928264,
+    "med": 679.1945565,
+    "p(90)": 708.5383773,
+    "p(95)": 715.1487225,
+    "p(99)": 726.31206879,
+    "max": 729.793968,
+    "count": 30
+   },
+   "data_sent": {
+    "count": 263890,
+    "rate": 13272.981529105291
+   },
+   "checks": {
+    "rate": 1,
+    "passes": 1000,
+    "fails": 0
+   },
+   "vus": {
+    "min": 0,
+    "max": 15,
+    "value": 1
+   },
+   "http_req_failed": {
+    "passes": 970,
+    "fails": 30,
+    "rate": 0.97
+   },
+   "data_received": {
+    "count": 608943,
+    "rate": 30628.251132206464
+   },
+   "http_req_tls_handshaking": {
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 0,
+    "count": 1000,
+    "avg": 0,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0
+   },
+   "vus_max": {
+    "max": 100,
+    "value": 100,
+    "min": 100
+   },
+   "iterations": {
+    "count": 1000,
+    "rate": 50.29740243702032
+   },
+   "lt_dur{status:429}": {
+    "max": 28.942853,
+    "count": 970,
+    "avg": 4.596589695876284,
+    "min": 1.658734,
+    "med": 3.8308045,
+    "p(90)": 7.1059736000000004,
+    "p(95)": 8.9103397,
+    "p(99)": 14.943888119999995
+   },
+   "lt_dur": {
+    "p(99)": 684.83799767,
+    "max": 729.793968,
+    "count": 1000,
+    "avg": 24.92880133200003,
+    "min": 1.658734,
+    "med": 3.896809,
+    "p(90)": 8.091549600000004,
+    "p(95)": 11.689743899999995
+   },
+   "http_req_blocked": {
+    "p(90)": 0.1421938,
+    "p(95)": 0.2663358499999999,
+    "p(99)": 0.6049563499999999,
+    "max": 14.980601,
+    "count": 1000,
+    "avg": 0.06169871700000005,
+    "min": 0.002111,
+    "med": 0.011034
+   },
+   "http_req_receiving": {
+    "med": 0.1240635,
+    "p(90)": 0.2979762000000001,
+    "p(95)": 0.5173560999999992,
+    "p(99)": 677.81257443,
+    "max": 688.724325,
+    "count": 1000,
+    "avg": 20.28140733399998,
+    "min": 0.027055
+   },
+   "lt_status{status:429}": {
+    "count": 970,
+    "rate": 48.788480363909706
+   },
+   "http_req_duration": {
+    "med": 3.896809,
+    "p(90)": 8.091549600000004,
+    "p(95)": 11.689743899999995,
+    "p(99)": 684.83799767,
+    "max": 729.793968,
+    "count": 1000,
+    "avg": 24.92880133200003,
+    "min": 1.658734
+   }
+  },
+  "kind": "s4-ratelimit",
+  "base": "http://nginx:80",
+  "rate": 50,
+  "user": "rl-shared"
+ },
+ "replica_metric_deltas": {
+  "app1": {
+   "lumen_requests_total{outcome=\"rejected_rate_limit\"}": 484.0,
+   "lumen_requests_total{outcome=\"ok\"}": 16.0,
+   "lumen_request_duration_ms_count": 500.0,
+   "lumen_cache_total{result=\"miss\"}": 16.0,
+   "lumen_cache_total{result=\"stored\"}": 16.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"metrics_ip\"}": 1.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"ip_pre\"}": 500.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"key\"}": 16.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"rejected\",tier=\"key\"}": 484.0,
+   "lumen_client_disconnects_total": 0.0,
+   "lumen_singleflight_total{result=\"leader\"}": 16.0,
+   "lumen_redis_breaker_open_total": 0.0,
+   "gauges_after": {
+    "lumen_inflight_streams": 0.0,
+    "lumen_singleflight_waiting": 0.0,
+    "lumen_draining": 0.0
+   }
+  },
+  "app2": {
+   "lumen_requests_total{outcome=\"rejected_rate_limit\"}": 486.0,
+   "lumen_requests_total{outcome=\"ok\"}": 14.0,
+   "lumen_request_duration_ms_count": 500.0,
+   "lumen_cache_total{result=\"miss\"}": 14.0,
+   "lumen_cache_total{result=\"stored\"}": 14.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"metrics_ip\"}": 1.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"ip_pre\"}": 500.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"key\"}": 14.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"rejected\",tier=\"key\"}": 486.0,
+   "lumen_client_disconnects_total": 0.0,
+   "lumen_singleflight_total{result=\"leader\"}": 14.0,
+   "lumen_redis_breaker_open_total": 0.0,
+   "gauges_after": {
+    "lumen_inflight_streams": 0.0,
+    "lumen_singleflight_waiting": 0.0,
+    "lumen_draining": 0.0
+   }
+  }
+ },
+ "container_resources": {
+  "nginx": {
+   "cpu_peak_pct": 3.02,
+   "cpu_avg_pct": 1.4,
+   "mem_peak_mib": 9.969,
+   "samples": 10,
+   "mem_first_mib": 9.91,
+   "mem_last_mib": 9.863,
+   "cpu_steady_avg_pct": 1.3
+  },
+  "redis": {
+   "cpu_peak_pct": 4.09,
+   "cpu_avg_pct": 2.5,
+   "mem_peak_mib": 6.145,
+   "samples": 10,
+   "mem_first_mib": 4.129,
+   "mem_last_mib": 4.137,
+   "cpu_steady_avg_pct": 2.6
+  },
+  "app1": {
+   "cpu_peak_pct": 46.25,
+   "cpu_avg_pct": 19.3,
+   "mem_peak_mib": 96.43,
+   "samples": 10,
+   "mem_first_mib": 79.89,
+   "mem_last_mib": 96.43,
+   "cpu_steady_avg_pct": 13.5
+  },
+  "app2": {
+   "cpu_peak_pct": 41.46,
+   "cpu_avg_pct": 16.8,
+   "mem_peak_mib": 97.14,
+   "samples": 10,
+   "mem_first_mib": 69.0,
+   "mem_last_mib": 97.14,
+   "cpu_steady_avg_pct": 13.8
+  },
+  "k6": {
+   "cpu_peak_pct": 6.47,
+   "cpu_avg_pct": 5.4,
+   "mem_peak_mib": 37.95,
+   "samples": 9,
+   "mem_first_mib": 32.39,
+   "mem_last_mib": 37.95,
+   "cpu_steady_avg_pct": 5.7
+  }
+ },
+ "extra": {
+  "host": {
+   "before": {
+    "swap_used_mb": 12304.19,
+    "swap_total_mb": 13312.0,
+    "memory_free_pct": 30,
+    "load_avg_1_5_15": [
+     "5.95",
+     "5.75",
+     "6.07"
+    ]
+   },
+   "after": {
+    "swap_used_mb": 12339.0,
+    "swap_total_mb": 13312.0,
+    "memory_free_pct": 29,
+    "load_avg_1_5_15": [
+     "5.52",
+     "5.66",
+     "6.02"
+    ]
+   }
+  }
+ }
+}

@@ -2,13 +2,21 @@
 
 import { useState } from 'react'
 import { AgreementBadge } from './AgreementBadge'
+import { Markdown } from '@/components/ui/Markdown'
+import { PrismMark } from '@/components/ui/PrismMark'
 import type { AgreementScore } from '@/types'
+
+export type Phase = 'models' | 'judging' | 'writing' | 'done'
 
 interface SynthesisPanelProps {
   synthesis: string
   isSynthesizing: boolean
   agreementScore: AgreementScore | null
   queryId: string | null
+  phase: Phase
+  modelsDone: number
+  modelsTotal: number
+  scene?: React.ReactNode // the live prism, shown while the request is in flight
 }
 
 function cleanSynthesis(raw: string): string {
@@ -21,40 +29,25 @@ function cleanSynthesis(raw: string): string {
     .trim()
 }
 
-function inlineFormat(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**'))
-      return <strong key={i}>{part.slice(2, -2)}</strong>
-    if (part.startsWith('`') && part.endsWith('`'))
-      return <code key={i} className="inline-code">{part.slice(1, -1)}</code>
-    return part
-  })
-}
-
-function renderMarkdown(text: string) {
-  return text.split('\n').map((line, i) => {
-    if (!line.trim()) return <br key={i} />
-    if (line.startsWith('### ')) return <h3 key={i}>{inlineFormat(line.slice(4))}</h3>
-    if (line.startsWith('## ')) return <h2 key={i}>{inlineFormat(line.slice(3))}</h2>
-    if (line.startsWith('# ')) return <h1 key={i}>{inlineFormat(line.slice(2))}</h1>
-    if (line.startsWith('- ') || line.startsWith('* '))
-      return <li key={i}>{inlineFormat(line.slice(2))}</li>
-    if (/^\d+\.\s/.test(line))
-      return <li key={i}>{inlineFormat(line.replace(/^\d+\.\s/, ''))}</li>
-    return <p key={i}>{inlineFormat(line)}</p>
-  })
-}
+const STEPS: { key: Phase; label: string }[] = [
+  { key: 'models', label: 'Models are answering' },
+  { key: 'judging', label: 'Judge is reading every answer' },
+  { key: 'writing', label: 'Synthesis is being written' },
+]
+const ORDER: Phase[] = ['models', 'judging', 'writing', 'done']
 
 export function SynthesisPanel({
   synthesis,
   isSynthesizing,
   agreementScore,
   queryId,
+  phase,
+  modelsDone,
+  modelsTotal,
+  scene,
 }: SynthesisPanelProps) {
   const [copied, setCopied] = useState(false)
   const [shared, setShared] = useState(false)
-  if (!synthesis && !isSynthesizing && !agreementScore) return null
 
   const cleaned = cleanSynthesis(synthesis)
 
@@ -66,8 +59,7 @@ export function SynthesisPanel({
 
   const handleShare = () => {
     if (queryId) {
-      const url = `${window.location.origin}/history?id=${queryId}`
-      navigator.clipboard.writeText(url)
+      navigator.clipboard.writeText(`${window.location.origin}/history?id=${queryId}`)
       setShared(true)
       setTimeout(() => setShared(false), 2000)
     }
@@ -83,50 +75,75 @@ export function SynthesisPanel({
     URL.revokeObjectURL(url)
   }
 
+  const current = ORDER.indexOf(phase)
+
   return (
-    <div className="synthesis-panel" id="synthesis-panel">
-      <div className="synthesis-header">
+    <section className="synthesis-panel glass glow" id="synthesis-panel" aria-label="Synthesis">
+      <header className="synthesis-header">
         <div className="synthesis-title">
-          <span className="synthesis-icon">✦</span>
-          <span>Synthesis</span>
-          {isSynthesizing && <span className="synth-streaming">generating…</span>}
+          <span className="synthesis-icon" aria-hidden="true"><PrismMark size={20} /></span>
+          <h2>Synthesis</h2>
+          {isSynthesizing && <span className="synth-streaming">writing…</span>}
         </div>
-        <div className="synthesis-header-right">
-          {agreementScore && <AgreementBadge score={agreementScore} />}
-          {!isSynthesizing && cleaned && (
-            <button className="copy-btn" onClick={handleCopy} title="Copy synthesis">
-              {copied ? '✓' : '⎘'}
-            </button>
+        {!isSynthesizing && cleaned && (
+          <button className="icon-btn" onClick={handleCopy} aria-label="Copy synthesis">
+            {copied ? 'Copied' : 'Copy'}
+          </button>
+        )}
+      </header>
+
+      <div className="synth-grid">
+        {/* Before the text on purpose: the box floats to the top right and the text wraps underneath it. */}
+        {agreementScore && (
+          <aside className="synth-side">
+            <AgreementBadge score={agreementScore} />
+          </aside>
+        )}
+        <div className="synthesis-body">
+          {scene && <div className={`scene-slot ${phase === 'done' ? 'closed' : ''}`}>{scene}</div>}
+          {cleaned ? (
+            <div className="synthesis-content">
+              <Markdown text={cleaned} animate />
+              {isSynthesizing && <span className="cursor-blink" />}
+            </div>
+          ) : (
+            <ol className="pipeline">
+              {STEPS.map((s, i) => {
+                const state = current > i ? 'done' : current === i ? 'active' : 'pending'
+                return (
+                  <li key={s.key} className={`pipe-step ${state}`}>
+                    <span className="pipe-mark">{state === 'done' ? '✓' : i + 1}</span>
+                    <span className="pipe-label">
+                      {s.label}
+                      {s.key === 'models' && state === 'active' && modelsTotal > 0 && (
+                        <span className="pipe-count"> {modelsDone} of {modelsTotal} done</span>
+                      )}
+                    </span>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
+          {!scene && !cleaned && phase !== 'done' && (
+            <div className="skeleton-lines" aria-hidden="true">
+              <span style={{ width: '92%' }} />
+              <span style={{ width: '100%' }} />
+              <span style={{ width: '68%' }} />
+            </div>
           )}
         </div>
       </div>
 
-      <div className="synthesis-body">
-        {synthesis ? (
-          <div className="synthesis-content">
-            {renderMarkdown(cleaned)}
-            {isSynthesizing && <span className="cursor-blink" />}
-          </div>
-        ) : (
-          <div className="synthesis-waiting">
-            <div className="thinking-dots">
-              <span /><span /><span />
-            </div>
-            <span>Synthesizing responses…</span>
-          </div>
-        )}
-      </div>
-
       {!isSynthesizing && cleaned && (
-        <div className="synthesis-actions">
+        <footer className="synthesis-actions">
           <div className="synthesis-actions-left">
             {queryId && (
               <button className={`action-btn ${shared ? 'success' : ''}`} onClick={handleShare}>
-                {shared ? '✓ Link copied!' : '↗ Share link'}
+                {shared ? 'Link copied' : 'Share link'}
               </button>
             )}
             <button className="action-btn" onClick={handleExport}>
-              ↓ Export .md
+              Export .md
             </button>
           </div>
           {queryId && (
@@ -134,8 +151,8 @@ export function SynthesisPanel({
               View in history →
             </a>
           )}
-        </div>
+        </footer>
       )}
-    </div>
+    </section>
   )
 }

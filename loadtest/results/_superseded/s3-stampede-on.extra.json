@@ -1,0 +1,24 @@
+{
+ "host": {
+  "before": {
+   "swap_used_mb": 12069.62,
+   "swap_total_mb": 13312.0,
+   "memory_free_pct": 29,
+   "load_avg_1_5_15": [
+    "5.06",
+    "4.92",
+    "4.89"
+   ]
+  },
+  "after": {
+   "swap_used_mb": 12119.31,
+   "swap_total_mb": 13312.0,
+   "memory_free_pct": 31,
+   "load_avg_1_5_15": [
+    "2.92",
+    "4.26",
+    "4.63"
+   ]
+  }
+ }
+}

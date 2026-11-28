@@ -28,20 +28,32 @@ create index if not exists query_history_user_id_idx
 -- Row Level Security
 alter table public.query_history enable row level security;
 
--- Users can only read their own history
-create policy "Users can read own history"
+-- The anonymous (public) key must never touch this table at all.
+revoke all on public.query_history from anon;
+
+-- A signed-in user can read ONLY their own rows...
+create policy "Users read own history"
   on public.query_history
   for select
+  to authenticated
   using (auth.uid() = user_id);
 
--- Service role can insert (API route uses service key)
-create policy "Service role can insert"
+-- ...and write only rows that belong to themselves. The server saves history with the caller's own token, so
+-- there is no service-role key in the app and no policy that lets anyone insert for someone else.
+create policy "Users insert own history"
   on public.query_history
   for insert
-  with check (true);
+  to authenticated
+  with check (auth.uid() = user_id);
 
--- Allow anonymous queries (user_id is null)
-create policy "Anonymous inserts allowed"
-  on public.query_history
-  for insert
-  with check (user_id is null);
+-- No update or delete policy: history is append-only for users.
+
+-- Size limits, so a signed-in user cannot fill the free database through the API directly.
+alter table public.query_history
+  add constraint query_history_size_check check (
+    char_length(query) <= 8000
+    and char_length(synthesis) <= 60000
+    and pg_column_size(responses) <= 200000
+    and pg_column_size(agreement_score) <= 20000
+    and cardinality(selected_models) <= 10
+  );

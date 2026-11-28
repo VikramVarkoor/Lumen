@@ -1,0 +1,13 @@
+{
+  "BudgetName": "lumen-monthly-cost",
+  "BudgetType": "COST",
+  "TimeUnit": "MONTHLY",
+  "BudgetLimit": {
+    "Amount": "25",
+    "Unit": "USD"
+  },
+  "CostTypes": {
+    "IncludeCredit": false,
+    "IncludeRefund": false
+  }
+}

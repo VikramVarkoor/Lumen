@@ -1,0 +1,56 @@
+# Runs on every pull request (including from forks) and on every push to a branch other than main. It has no access to
+# any secret and no AWS role: a fork's pull request can run these checks and nothing else.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6390:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run type-check
+      - run: REQUIRE_REDIS=1 npm test
+      # Critical vulnerabilities in what ships fail the build. (One high finding, PostCSS inside Next.js, can only be fixed
+      # by a major Next.js upgrade and is not reachable here; see docs/security.md.)
+      - run: npm audit --omit=dev --audit-level=critical
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Scans the whole git history for anything that looks like a key. The findings already in the baseline are the old
+      # keys that were committed in April 2026 (they have been revoked); anything new fails the build.
+      - name: gitleaks
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro"
+          zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          detect --source=/repo --baseline-path=/repo/.gitleaks-baseline.json --redact --no-banner --exit-code 1

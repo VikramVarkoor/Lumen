@@ -1,0 +1,107 @@
+Deploy rehearsal on 2026-11-28T19:52:29Z
+
+== building the image from the current source (the same Dockerfile CI uses)
+== 1. first deployment (tag A)
+ Volume lumen-prod_redis-data Creating 
+ Network lumen-prod_lumen Creating 
+ Volume lumen-prod_redis-data Created 
+ Network lumen-prod_lumen Created 
+ Container lumen-prod-redis-1 Creating 
+ Container lumen-prod-redis-1 Created 
+ Container lumen-prod-redis-1 Starting 
+ Container lumen-prod-redis-1 Started 
+19:54:12 deploy: deploying A as app-blue (live now: none )
+ Container lumen-prod-redis-1 Running 
+ Container app-blue Creating 
+ Container app-blue Created 
+ Container lumen-prod-redis-1 Waiting 
+ Container lumen-prod-redis-1 Healthy 
+ Container app-blue Starting 
+ Container app-blue Started 
+19:54:20 deploy: app-blue is healthy after 2s
+ Container nginx Creating 
+ Container nginx Created 
+ Container nginx Starting 
+ Container nginx Started 
+19:54:23 deploy: LIVE: app-blue (A), previous: none
+  PASS  deploy A succeeded
+  PASS  health through nginx: 200
+  PASS  a request without the origin secret is refused (403)
+  PASS  a 200 KB body is refused by nginx (413)
+  PASS  Redis has no published port
+   state: live: app-blue (A)   previous: none
+
+== 2. deploy B while answers are streaming (one that outlasts the drain grace, one that does not)
+ Container lumen-prod-redis-1 Running 
+19:54:25 deploy: deploying B as app-green (live now: blue A)
+ Container lumen-prod-redis-1 Running 
+ Container app-green Creating 
+ Container app-green Created 
+ Container lumen-prod-redis-1 Waiting 
+ Container lumen-prod-redis-1 Healthy 
+ Container app-green Starting 
+ Container app-green Started 
+19:54:28 deploy: app-green is healthy after 2s
+2026/11/28 19:54:28 [notice] 52#52: signal process started
+19:54:28 deploy: draining app-blue (up to 12s for answers already running)
+19:54:33 deploy: app-blue stopped after 5s
+19:54:33 deploy: LIVE: app-green (B), previous: A
+  PASS  deploy B succeeded
+  PASS  78 health probes during the deploy, 0 failed (no gap while switching)
+  PASS  a stream shorter than the grace period finished normally
+  PASS  a stream longer than the grace period ended with a notice and a clean done (not a dead connection)
+  PASS  a real answer that was still running when the old version got SIGTERM finished completely (synthesis included)
+  PASS  it really was in flight: SIGTERM at 19:54:28, the answer ended at 19:54:30
+   deploy B took 8s; 46 ticks were delivered to the long stream before it was cut
+   state: live: app-green (B)   previous: A
+  PASS  the old container is gone
+
+== 3. deploying a broken version (tag bad) must change nothing
+ Container lumen-prod-redis-1 Running 
+19:54:36 deploy: deploying bad as app-blue (live now: green B)
+ Container lumen-prod-redis-1 Running 
+ Container app-blue Creating 
+ Container app-blue Created 
+ Container lumen-prod-redis-1 Waiting 
+ Container lumen-prod-redis-1 Healthy 
+ Container app-blue Starting 
+ Container app-blue Started 
+19:54:57 deploy: app-blue did not become healthy within 20s
+19:54:57 deploy: removing the new container; the old version was not touched
+19:54:57 deploy: FAILED: new version failed its health check
+  PASS  deploy of a broken version failed, as it must
+  PASS  the live version is unchanged (live: app-green (B)   previous: A)
+  PASS  the site is still up
+  PASS  the failed container was removed
+
+== 4. rollback
+19:54:57 deploy: rolling back to A (live now: B)
+ Container lumen-prod-redis-1 Running 
+ Container app-blue Creating 
+ Container app-blue Created 
+ Container lumen-prod-redis-1 Waiting 
+ Container lumen-prod-redis-1 Healthy 
+ Container app-blue Starting 
+ Container app-blue Started 
+19:55:00 deploy: app-blue is healthy after 2s
+2026/11/28 19:55:00 [notice] 74#74: signal process started
+19:55:00 deploy: draining app-green (up to 12s for answers already running)
+19:55:01 deploy: app-green stopped after 1s
+19:55:01 deploy: LIVE: app-blue (A), previous: B
+  PASS  rollback succeeded
+   before: live: app-green (B)   previous: A
+   after:  live: app-blue (A)   previous: B
+  PASS  the previous version (A) is live again
+  PASS  the site is up after the rollback
+
+== 5. deploying the version that is already live does nothing
+ Container lumen-prod-redis-1 Running 
+19:55:01 deploy: A is already live and healthy: nothing to do
+  PASS  idempotent
+
+== what is in the logs and the output (no secret may appear)
+  PASS  the origin secret appears in no container log
+  PASS  the origin secret is not in this rehearsal's output
+  PASS  the env file is mode 600
+
+ALL CHECKS PASSED

@@ -1,0 +1,18 @@
+# A throwaway Redis for the integration tests only. Bound to localhost on port 6390 so it can never
+# clash with (or touch) the app's own Redis.
+#
+# Its own project name, so Docker does not treat the app's containers (docker-compose.yml) as
+# "orphans" of this file, and `--remove-orphans` here can never touch them.
+name: lumen-test
+
+services:
+  redis-test:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6390:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10

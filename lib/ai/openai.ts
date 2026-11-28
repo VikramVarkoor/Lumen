@@ -1,30 +1,28 @@
-import Groq from 'groq-sdk'
-
-const client = new Groq({
-  apiKey: process.env.GROQ_API_KEY || '',
-})
+import { isMock, mockStream } from '@/lib/upstream'
+import { streamChat } from '@/lib/ai/groq'
+import { GROQ_SLOT_2, ANSWER_MAX_TOKENS } from '@/lib/ai/models'
 
 export async function streamOpenAI(
   prompt: string,
-  onChunk: (text: string) => void
+  onChunk: (text: string) => void,
+  signal?: AbortSignal
 ): Promise<{ content: string; durationMs: number }> {
+  if (isMock()) return mockStream('qwen', prompt, onChunk, signal)
   const start = Date.now()
   let content = ''
   let inThinkBlock = false
   let buffer = ''
 
-  const stream = await client.chat.completions.create({
-    model: 'qwen/qwen3-32b',
-    max_tokens: 2048,
-    stream: true,
-    messages: [{ role: 'user', content: prompt }],
-  })
-
-  for await (const chunk of stream) {
-    const delta = chunk.choices[0]?.delta?.content
-    if (delta) {
+  await streamChat({
+    model: GROQ_SLOT_2,
+    prompt,
+    maxTokens: ANSWER_MAX_TOKENS,
+    signal,
+    onAttempt: () => { content = ''; inThinkBlock = false; buffer = '' },
+    onDelta: (delta) => {
+      let forwarded = false
       buffer += delta
-      // Strip <think>...</think> blocks
+      // Strip <think>...</think> blocks. Text inside them is not forwarded to the user.
       while (true) {
         if (inThinkBlock) {
           const end = buffer.indexOf('</think>')
@@ -34,17 +32,18 @@ export async function streamOpenAI(
         } else {
           const start2 = buffer.indexOf('<think>')
           if (start2 === -1) {
-            if (buffer) { content += buffer; onChunk(buffer); buffer = '' }
+            if (buffer) { content += buffer; onChunk(buffer); buffer = ''; forwarded = true }
             break
           }
           const before = buffer.slice(0, start2)
-          if (before) { content += before; onChunk(before) }
+          if (before) { content += before; onChunk(before); forwarded = true }
           buffer = buffer.slice(start2 + 7)
           inThinkBlock = true
         }
       }
-    }
-  }
+      return forwarded
+    },
+  })
 
   return { content, durationMs: Date.now() - start }
 }

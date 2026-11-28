@@ -1,0 +1,152 @@
+{
+ "profile_file": "CPU.20261122.145252.1.0.001.cpuprofile",
+ "profiled_seconds": 72.7,
+ "busy_seconds": 52.0,
+ "idle_pct_of_wall": 28.5,
+ "by_category_pct_of_busy": [
+  {
+   "category": "node internals (internal)",
+   "pct": 24.9,
+   "ms": 12924
+  },
+  {
+   "category": "garbage collection",
+   "pct": 18.0,
+   "ms": 9334
+  },
+  {
+   "category": "other: writev",
+   "pct": 14.6,
+   "ms": 7563
+  },
+  {
+   "category": "Lumen app code (bundled routes + lib)",
+   "pct": 14.4,
+   "ms": 7489
+  },
+  {
+   "category": "node_modules/next",
+   "pct": 10.2,
+   "ms": 5285
+  },
+  {
+   "category": "other: runMicrotasks",
+   "pct": 3.9,
+   "ms": 2019
+  },
+  {
+   "category": "other: writeUtf8String",
+   "pct": 2.8,
+   "ms": 1438
+  },
+  {
+   "category": "native / runtime internals (program)",
+   "pct": 1.6,
+   "ms": 815
+  },
+  {
+   "category": "node internals (_http_outgoing)",
+   "pct": 1.5,
+   "ms": 761
+  },
+  {
+   "category": "node internals (net)",
+   "pct": 1.0,
+   "ms": 501
+  },
+  {
+   "category": "node internals (fs)",
+   "pct": 1.0,
+   "ms": 497
+  },
+  {
+   "category": "other: readFileUtf8",
+   "pct": 0.7,
+   "ms": 383
+  },
+  {
+   "category": "node internals (events)",
+   "pct": 0.6,
+   "ms": 328
+  },
+  {
+   "category": "node internals (_http_server)",
+   "pct": 0.6,
+   "ms": 314
+  }
+ ],
+ "top_functions_pct_of_busy": [
+  {
+   "function": "(garbage collector)  (:0)",
+   "pct": 18.0
+  },
+  {
+   "function": "writev  (:0)",
+   "pct": 14.6
+  },
+  {
+   "function": "runMicrotasks  (:0)",
+   "pct": 3.9
+  },
+  {
+   "function": "writeUtf8String  (:0)",
+   "pct": 2.8
+  },
+  {
+   "function": "promiseInitHook  (async_hooks:328)",
+   "pct": 1.9
+  },
+  {
+   "function": "(anonymous)  (427.js:1)",
+   "pct": 1.6
+  },
+  {
+   "function": "(program)  (:0)",
+   "pct": 1.6
+  },
+  {
+   "function": "_propagate  (async_hooks:64)",
+   "pct": 1.4
+  },
+  {
+   "function": "k  (427.js:1)",
+   "pct": 1.2
+  },
+  {
+   "function": "encode  (encoding:351)",
+   "pct": 1.2
+  },
+  {
+   "function": "c  (route.js:37)",
+   "pct": 1.1
+  },
+  {
+   "function": "(anonymous)  (route.js:37)",
+   "pct": 1.0
+  },
+  {
+   "function": "readFileSync  (node:fs:433)",
+   "pct": 0.9
+  },
+  {
+   "function": "writevGeneric  (stream_base_commons:121)",
+   "pct": 0.9
+  },
+  {
+   "function": "bE  (route.js:35)",
+   "pct": 0.9
+  },
+  {
+   "function": "q  (route.js:37)",
+   "pct": 0.8
+  },
+  {
+   "function": "readFileUtf8  (:0)",
+   "pct": 0.7
+  },
+  {
+   "function": "write_  (node:_http_outgoing:945)",
+   "pct": 0.6
+  }
+ ]
+}

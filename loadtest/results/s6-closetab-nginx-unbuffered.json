@@ -1,0 +1,56 @@
+{
+ "name": "s6-closetab-nginx-unbuffered",
+ "colima": {
+  "cpus": 4,
+  "memory_gib": 6.0,
+  "docker_visible_cpus": 4,
+  "docker_visible_memory_gib": 5.77,
+  "colima_list_line": "default    Running    aarch64    4       6GiB      100GiB    docker"
+ },
+ "env": {
+  "colima": {
+   "cpus": 4,
+   "memory_gib": 6.0,
+   "docker_visible_cpus": 4,
+   "docker_visible_memory_gib": 5.77,
+   "colima_list_line": "default    Running    aarch64    4       6GiB      100GiB    docker"
+  },
+  "host": {
+   "cpus": 8,
+   "memory_gib": 8.0,
+   "os": "Darwin 25.6.0"
+  },
+  "images": {
+   "k6": "grafana/k6:0.54.0",
+   "nginx": "nginx:1.27-alpine",
+   "redis": "redis:7-alpine",
+   "node": "v22.23.5"
+  },
+  "docker": "29.5.2",
+  "measured_at": "2026-11-22T20:38:19+04:00",
+  "models": "MOCKED (MOCK_UPSTREAM=1): these results measure Lumen's own overhead, not model speed"
+ },
+ "k6": {},
+ "replica_metric_deltas": {
+  "app1": {
+   "gauges_after": {}
+  },
+  "app2": {
+   "gauges_after": {}
+  }
+ },
+ "container_resources": {},
+ "extra": {
+  "target": "127.0.0.1:3400",
+  "connections_opened": 30,
+  "streams_live_when_closed": 30,
+  "open_streams_just_before_close": 30.0,
+  "open_streams_after": 0.0,
+  "client_disconnects_counted": 30.0,
+  "ms_until_app_noticed_all_disconnects": 18,
+  "ms_until_open_streams_reached_zero": 18,
+  "answers_that_ran_to_the_end_anyway": 0.0,
+  "answers_stored_in_cache": 0.0,
+  "requests_ended_as_aborted": 30.0
+ }
+}

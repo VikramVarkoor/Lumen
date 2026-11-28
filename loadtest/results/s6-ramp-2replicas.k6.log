@@ -1,0 +1,2001 @@
+ Container lumen-loadtest-k6-run-aa5bdfa61529 Creating 
+ Container lumen-loadtest-k6-run-aa5bdfa61529 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /lt/k6/s1-ramp.js
+        output: -
+
+     scenarios: (100.00%) 4 scenarios, 11200 max VUs, 2m45s max duration (incl. graceful stop):
+              * r0200: 200.00 iterations/s for 30s (maxVUs: 240-1600, exec: hit, gracefulStop: 30s)
+              * r0400: 400.00 iterations/s for 30s (maxVUs: 480-3200, exec: hit, startTime: 35s, gracefulStop: 30s)
+              * r0600: 600.00 iterations/s for 30s (maxVUs: 720-4800, exec: hit, startTime: 1m10s, gracefulStop: 30s)
+              * r0800: 800.00 iterations/s for 30s (maxVUs: 960-6400, exec: hit, startTime: 1m45s, gracefulStop: 30s)
+
+
+running (0m00.4s), 00079/01680 VUs, 0 complete and 0 interrupted iterations
+r0200   [   1% ] 0079/0240 VUs  00.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        34.6s     
+r0600 • [   0% ] waiting        1m09.6s   
+r0800 • [   0% ] waiting        1m44.6s   
+
+running (0m01.4s), 00162/01680 VUs, 117 complete and 0 interrupted iterations
+r0200   [   5% ] 0162/0240 VUs  01.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        33.6s     
+r0600 • [   0% ] waiting        1m08.6s   
+r0800 • [   0% ] waiting        1m43.6s   
+
+running (0m02.4s), 00135/01680 VUs, 344 complete and 0 interrupted iterations
+r0200   [   8% ] 0135/0240 VUs  02.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        32.6s     
+r0600 • [   0% ] waiting        1m07.6s   
+r0800 • [   0% ] waiting        1m42.6s   
+
+running (0m03.4s), 00170/01680 VUs, 509 complete and 0 interrupted iterations
+r0200   [  11% ] 0170/0240 VUs  03.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        31.6s     
+r0600 • [   0% ] waiting        1m06.6s   
+r0800 • [   0% ] waiting        1m41.6s   
+
+running (0m04.4s), 00154/01680 VUs, 725 complete and 0 interrupted iterations
+r0200   [  15% ] 0154/0240 VUs  04.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        30.6s     
+r0600 • [   0% ] waiting        1m05.6s   
+r0800 • [   0% ] waiting        1m40.6s   
+
+running (0m05.4s), 00140/01680 VUs, 939 complete and 0 interrupted iterations
+r0200   [  18% ] 0140/0240 VUs  05.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        29.6s     
+r0600 • [   0% ] waiting        1m04.6s   
+r0800 • [   0% ] waiting        1m39.6s   
+
+running (0m06.4s), 00131/01680 VUs, 1148 complete and 0 interrupted iterations
+r0200   [  21% ] 0131/0240 VUs  06.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        28.6s     
+r0600 • [   0% ] waiting        1m03.6s   
+r0800 • [   0% ] waiting        1m38.6s   
+
+running (0m07.4s), 00134/01680 VUs, 1344 complete and 0 interrupted iterations
+r0200   [  25% ] 0134/0240 VUs  07.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        27.6s     
+r0600 • [   0% ] waiting        1m02.6s   
+r0800 • [   0% ] waiting        1m37.6s   
+
+running (0m08.4s), 00131/01680 VUs, 1548 complete and 0 interrupted iterations
+r0200   [  28% ] 0131/0240 VUs  08.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        26.6s     
+r0600 • [   0% ] waiting        1m01.6s   
+r0800 • [   0% ] waiting        1m36.6s   
+
+running (0m09.4s), 00132/01680 VUs, 1747 complete and 0 interrupted iterations
+r0200   [  31% ] 0132/0240 VUs  09.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        25.6s     
+r0600 • [   0% ] waiting        1m00.6s   
+r0800 • [   0% ] waiting        1m35.6s   
+
+running (0m10.4s), 00131/01680 VUs, 1948 complete and 0 interrupted iterations
+r0200   [  35% ] 0131/0240 VUs  10.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        24.6s     
+r0600 • [   0% ] waiting        0m59.6s   
+r0800 • [   0% ] waiting        1m34.6s   
+
+running (0m11.4s), 00132/01680 VUs, 2147 complete and 0 interrupted iterations
+r0200   [  38% ] 0132/0240 VUs  11.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        23.6s     
+r0600 • [   0% ] waiting        0m58.6s   
+r0800 • [   0% ] waiting        1m33.6s   
+
+running (0m12.4s), 00130/01680 VUs, 2349 complete and 0 interrupted iterations
+r0200   [  41% ] 0130/0240 VUs  12.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        22.6s     
+r0600 • [   0% ] waiting        0m57.6s   
+r0800 • [   0% ] waiting        1m32.6s   
+
+running (0m13.4s), 00137/01680 VUs, 2542 complete and 0 interrupted iterations
+r0200   [  45% ] 0137/0240 VUs  13.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        21.6s     
+r0600 • [   0% ] waiting        0m56.6s   
+r0800 • [   0% ] waiting        1m31.6s   
+
+running (0m14.4s), 00135/01680 VUs, 2744 complete and 0 interrupted iterations
+r0200   [  48% ] 0135/0240 VUs  14.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        20.6s     
+r0600 • [   0% ] waiting        0m55.6s   
+r0800 • [   0% ] waiting        1m30.6s   
+
+running (0m15.4s), 00158/01680 VUs, 2921 complete and 0 interrupted iterations
+r0200   [  51% ] 0158/0240 VUs  15.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        19.6s     
+r0600 • [   0% ] waiting        0m54.6s   
+r0800 • [   0% ] waiting        1m29.6s   
+
+running (0m16.4s), 00132/01680 VUs, 3147 complete and 0 interrupted iterations
+r0200   [  55% ] 0132/0240 VUs  16.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        18.6s     
+r0600 • [   0% ] waiting        0m53.6s   
+r0800 • [   0% ] waiting        1m28.6s   
+
+running (0m17.4s), 00132/01680 VUs, 3347 complete and 0 interrupted iterations
+r0200   [  58% ] 0132/0240 VUs  17.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        17.6s     
+r0600 • [   0% ] waiting        0m52.6s   
+r0800 • [   0% ] waiting        1m27.6s   
+
+running (0m18.4s), 00135/01680 VUs, 3544 complete and 0 interrupted iterations
+r0200   [  61% ] 0135/0240 VUs  18.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        16.6s     
+r0600 • [   0% ] waiting        0m51.6s   
+r0800 • [   0% ] waiting        1m26.6s   
+
+running (0m19.4s), 00135/01680 VUs, 3744 complete and 0 interrupted iterations
+r0200   [  65% ] 0135/0240 VUs  19.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        15.6s     
+r0600 • [   0% ] waiting        0m50.6s   
+r0800 • [   0% ] waiting        1m25.6s   
+
+running (0m20.4s), 00131/01680 VUs, 3948 complete and 0 interrupted iterations
+r0200   [  68% ] 0131/0240 VUs  20.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        14.6s     
+r0600 • [   0% ] waiting        0m49.6s   
+r0800 • [   0% ] waiting        1m24.6s   
+
+running (0m21.4s), 00146/01680 VUs, 4133 complete and 0 interrupted iterations
+r0200   [  71% ] 0146/0240 VUs  21.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        13.6s     
+r0600 • [   0% ] waiting        0m48.6s   
+r0800 • [   0% ] waiting        1m23.6s   
+
+running (0m22.4s), 00139/01680 VUs, 4340 complete and 0 interrupted iterations
+r0200   [  75% ] 0139/0240 VUs  22.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        12.6s     
+r0600 • [   0% ] waiting        0m47.6s   
+r0800 • [   0% ] waiting        1m22.6s   
+
+running (0m23.3s), 00132/01680 VUs, 4547 complete and 0 interrupted iterations
+r0200   [  78% ] 0132/0240 VUs  23.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        11.6s     
+r0600 • [   0% ] waiting        0m46.6s   
+r0800 • [   0% ] waiting        1m21.6s   
+
+running (0m24.3s), 00132/01680 VUs, 4747 complete and 0 interrupted iterations
+r0200   [  81% ] 0132/0240 VUs  24.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        10.6s     
+r0600 • [   0% ] waiting        0m45.6s   
+r0800 • [   0% ] waiting        1m20.6s   
+
+running (0m25.3s), 00132/01680 VUs, 4947 complete and 0 interrupted iterations
+r0200   [  85% ] 0132/0240 VUs  25.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        09.6s     
+r0600 • [   0% ] waiting        0m44.6s   
+r0800 • [   0% ] waiting        1m19.6s   
+
+running (0m26.3s), 00133/01680 VUs, 5146 complete and 0 interrupted iterations
+r0200   [  88% ] 0133/0240 VUs  26.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        08.6s     
+r0600 • [   0% ] waiting        0m43.6s   
+r0800 • [   0% ] waiting        1m18.6s   
+
+running (0m27.3s), 00131/01680 VUs, 5348 complete and 0 interrupted iterations
+r0200   [  91% ] 0131/0240 VUs  27.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        07.6s     
+r0600 • [   0% ] waiting        0m42.6s   
+r0800 • [   0% ] waiting        1m17.6s   
+
+running (0m28.3s), 00143/01680 VUs, 5536 complete and 0 interrupted iterations
+r0200   [  95% ] 0143/0240 VUs  28.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        06.6s     
+r0600 • [   0% ] waiting        0m41.6s   
+r0800 • [   0% ] waiting        1m16.6s   
+
+running (0m29.3s), 00133/01680 VUs, 5746 complete and 0 interrupted iterations
+r0200   [  98% ] 0133/0240 VUs  29.4s/30s  200.00 iters/s
+r0400 • [   0% ] waiting        05.6s     
+r0600 • [   0% ] waiting        0m40.6s   
+r0800 • [   0% ] waiting        1m15.6s   
+
+running (0m30.3s), 00070/01680 VUs, 5931 complete and 0 interrupted iterations
+r0200 ↓ [ 100% ] 0150/0240 VUs  30s  200.00 iters/s
+r0400 • [   0% ] waiting        04.6s
+r0600 • [   0% ] waiting        0m39.6s
+r0800 • [   0% ] waiting        1m14.6s
+
+running (0m31.3s), 00000/01680 VUs, 6001 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 • [   0% ] waiting        03.6s
+r0600 • [   0% ] waiting        0m38.6s
+r0800 • [   0% ] waiting        1m13.6s
+
+running (0m32.3s), 00000/01680 VUs, 6001 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 • [   0% ] waiting        02.6s
+r0600 • [   0% ] waiting        0m37.6s
+r0800 • [   0% ] waiting        1m12.6s
+
+running (0m33.3s), 00000/01680 VUs, 6001 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 • [   0% ] waiting        01.6s
+r0600 • [   0% ] waiting        0m36.6s
+r0800 • [   0% ] waiting        1m11.6s
+
+running (0m34.3s), 00000/01680 VUs, 6001 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 • [   0% ] waiting        00.6s
+r0600 • [   0% ] waiting        0m35.6s
+r0800 • [   0% ] waiting        1m10.6s
+
+running (0m35.3s), 00155/01680 VUs, 6001 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [   1% ] 0155/0480 VUs  00.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m34.6s   
+r0800 • [   0% ] waiting        1m09.6s   
+
+running (0m36.3s), 00341/01680 VUs, 6216 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [   5% ] 0341/0480 VUs  01.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m33.6s   
+r0800 • [   0% ] waiting        1m08.6s   
+
+running (0m37.3s), 00469/01694 VUs, 6447 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [   8% ] 0469/0494 VUs  02.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m32.6s   
+r0800 • [   0% ] waiting        1m07.6s   
+
+running (0m38.3s), 00510/01711 VUs, 6780 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  11% ] 0510/0511 VUs  03.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m31.6s   
+r0800 • [   0% ] waiting        1m06.6s   
+
+running (0m39.3s), 00459/01715 VUs, 7226 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  15% ] 0459/0515 VUs  04.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m30.6s   
+r0800 • [   0% ] waiting        1m05.6s   
+
+running (0m40.3s), 00399/01715 VUs, 7687 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  18% ] 0399/0515 VUs  05.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m29.6s   
+r0800 • [   0% ] waiting        1m04.6s   
+
+running (0m41.3s), 00402/01715 VUs, 8085 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  21% ] 0402/0515 VUs  06.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m28.6s   
+r0800 • [   0% ] waiting        1m03.6s   
+
+running (0m42.3s), 00346/01715 VUs, 8540 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  25% ] 0346/0515 VUs  07.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m27.6s   
+r0800 • [   0% ] waiting        1m02.6s   
+
+running (0m43.2s), 00436/01715 VUs, 8850 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  28% ] 0436/0515 VUs  08.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m26.6s   
+r0800 • [   0% ] waiting        1m01.6s   
+
+running (0m44.2s), 00503/01734 VUs, 9155 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  31% ] 0503/0534 VUs  09.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m25.6s   
+r0800 • [   0% ] waiting        1m00.6s   
+
+running (0m45.2s), 00490/01762 VUs, 9509 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  35% ] 0490/0562 VUs  10.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m24.6s   
+r0800 • [   0% ] waiting        0m59.6s   
+
+running (0m46.2s), 00354/01762 VUs, 10045 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  38% ] 0354/0562 VUs  11.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m23.6s   
+r0800 • [   0% ] waiting        0m58.6s   
+
+running (0m47.2s), 00492/01762 VUs, 10307 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  41% ] 0492/0562 VUs  12.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m22.6s   
+r0800 • [   0% ] waiting        0m57.6s   
+
+running (0m48.2s), 00568/01768 VUs, 10604 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  45% ] 0568/0568 VUs  13.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m21.6s   
+r0800 • [   0% ] waiting        0m56.6s   
+
+running (0m49.2s), 00624/01827 VUs, 10714 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  48% ] 0624/0627 VUs  14.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m20.6s   
+r0800 • [   0% ] waiting        0m55.6s   
+
+running (0m50.2s), 00674/01878 VUs, 10950 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  51% ] 0674/0678 VUs  15.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m19.6s   
+r0800 • [   0% ] waiting        0m54.6s   
+
+running (0m51.2s), 00748/01948 VUs, 11060 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  55% ] 0748/0748 VUs  16.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m18.6s   
+r0800 • [   0% ] waiting        0m53.6s   
+
+running (0m52.2s), 00659/01987 VUs, 11405 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  58% ] 0659/0787 VUs  17.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m17.6s   
+r0800 • [   0% ] waiting        0m52.6s   
+
+running (0m53.1s), 00648/01987 VUs, 11815 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  61% ] 0648/0787 VUs  18.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m16.6s   
+r0800 • [   0% ] waiting        0m51.6s   
+
+running (0m54.1s), 00660/02010 VUs, 12160 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  65% ] 0660/0810 VUs  19.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m15.6s   
+r0800 • [   0% ] waiting        0m50.6s   
+
+running (0m55.1s), 00827/02027 VUs, 12364 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  68% ] 0827/0827 VUs  20.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m14.6s   
+r0800 • [   0% ] waiting        0m49.6s   
+
+running (0m56.1s), 00707/02108 VUs, 12731 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  71% ] 0707/0908 VUs  21.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m13.6s   
+r0800 • [   0% ] waiting        0m48.6s   
+
+running (0m57.1s), 00469/02108 VUs, 13369 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  75% ] 0469/0908 VUs  22.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m12.6s   
+r0800 • [   0% ] waiting        0m47.6s   
+
+running (0m58.1s), 00414/02108 VUs, 13824 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  78% ] 0414/0908 VUs  23.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m11.6s   
+r0800 • [   0% ] waiting        0m46.6s   
+
+running (0m59.1s), 00447/02108 VUs, 14190 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  81% ] 0446/0908 VUs  24.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m10.6s   
+r0800 • [   0% ] waiting        0m45.6s   
+
+running (1m00.1s), 00552/02108 VUs, 14423 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  85% ] 0552/0908 VUs  25.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m09.6s   
+r0800 • [   0% ] waiting        0m44.6s   
+
+running (1m01.3s), 00840/02108 VUs, 14456 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  89% ] 0840/0908 VUs  26.6s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m08.4s   
+r0800 • [   0% ] waiting        0m43.4s   
+
+running (1m02.1s), 00921/02121 VUs, 14555 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  91% ] 0921/0921 VUs  27.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m07.6s   
+r0800 • [   0% ] waiting        0m42.6s   
+
+running (1m03.1s), 00934/02163 VUs, 14768 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  95% ] 0934/0963 VUs  28.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m06.6s   
+r0800 • [   0% ] waiting        0m41.6s   
+
+running (1m04.1s), 01010/02210 VUs, 14965 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400   [  98% ] 1010/1010 VUs  29.4s/30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m05.6s   
+r0800 • [   0% ] waiting        0m40.6s   
+
+running (1m05.1s), 00721/02215 VUs, 15491 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ↓ [ 100% ] 0888/1015 VUs  30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m04.6s
+r0800 • [   0% ] waiting        0m39.6s
+
+running (1m06.1s), 00402/02215 VUs, 15810 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ↓ [ 100% ] 0888/1015 VUs  30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m03.6s
+r0800 • [   0% ] waiting        0m38.6s
+
+running (1m07.1s), 00122/02215 VUs, 16090 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ↓ [ 100% ] 0888/1015 VUs  30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m02.6s
+r0800 • [   0% ] waiting        0m37.6s
+
+running (1m08.1s), 00000/02215 VUs, 16212 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m01.6s
+r0800 • [   0% ] waiting        0m36.6s
+
+running (1m09.1s), 00000/02215 VUs, 16212 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 • [   0% ] waiting        0m00.6s
+r0800 • [   0% ] waiting        0m35.6s
+
+running (1m10.1s), 00233/02215 VUs, 16212 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [   1% ] 0233/0720 VUs  00.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m34.6s   
+
+running (1m11.1s), 00745/02240 VUs, 16212 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [   5% ] 0745/0745 VUs  01.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m33.6s   
+
+running (1m12.1s), 00777/02272 VUs, 16728 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [   8% ] 0777/0777 VUs  02.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m32.6s   
+
+running (1m13.1s), 00854/02349 VUs, 17059 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  11% ] 0854/0855 VUs  03.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m31.6s   
+
+running (1m14.1s), 00924/02419 VUs, 17431 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  15% ] 0924/0924 VUs  04.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m30.6s   
+
+running (1m15.1s), 01012/02507 VUs, 17574 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  18% ] 1012/1012 VUs  05.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m29.6s   
+
+running (1m16.1s), 01035/02572 VUs, 17775 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  21% ] 1035/1077 VUs  06.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m28.6s   
+
+running (1m17.1s), 01124/02620 VUs, 17968 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  25% ] 1124/1125 VUs  07.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m27.6s   
+
+running (1m18.1s), 01212/02714 VUs, 18067 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  28% ] 1213/1219 VUs  08.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m26.6s   
+
+running (1m19.1s), 01316/02811 VUs, 18243 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  31% ] 1316/1316 VUs  09.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m25.6s   
+
+running (1m20.1s), 01380/02875 VUs, 18643 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  35% ] 1380/1381 VUs  10.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m24.6s   
+
+running (1m21.1s), 01431/02927 VUs, 18974 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  38% ] 1431/1431 VUs  11.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m23.6s   
+
+running (1m22.1s), 01506/03013 VUs, 19255 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  41% ] 1506/1518 VUs  12.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m22.6s   
+
+running (1m23.0s), 01577/03072 VUs, 19662 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  45% ] 1577/1577 VUs  13.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m21.6s   
+
+running (1m24.0s), 01663/03158 VUs, 19880 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  48% ] 1663/1663 VUs  14.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m20.6s   
+
+running (1m25.0s), 01760/03256 VUs, 20077 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  51% ] 1760/1761 VUs  15.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m19.6s   
+
+running (1m26.0s), 01833/03328 VUs, 20278 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  55% ] 1833/1833 VUs  16.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m18.6s   
+
+running (1m27.0s), 01863/03378 VUs, 20466 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  58% ] 1863/1883 VUs  17.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m17.6s   
+
+running (1m28.0s), 01808/03379 VUs, 20696 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  61% ] 1808/1884 VUs  18.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m16.6s   
+
+running (1m29.0s), 01744/03380 VUs, 20992 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  65% ] 1744/1885 VUs  19.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m15.6s   
+
+running (1m30.0s), 01844/03389 VUs, 21067 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  68% ] 1844/1894 VUs  20.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m14.6s   
+
+running (1m31.0s), 01925/03422 VUs, 21199 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  71% ] 1925/1927 VUs  21.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m13.6s   
+
+running (1m32.0s), 01979/03482 VUs, 21339 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  75% ] 1979/1987 VUs  22.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m12.6s   
+
+running (1m33.0s), 02026/03521 VUs, 21440 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  78% ] 2026/2026 VUs  23.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m11.6s   
+
+running (1m33.9s), 02129/03624 VUs, 21537 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  81% ] 2129/2129 VUs  24.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m10.6s   
+
+running (1m35.0s), 02206/03701 VUs, 21683 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  85% ] 2206/2206 VUs  25.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m09.6s   
+
+running (1m36.0s), 02226/03722 VUs, 21730 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  88% ] 2226/2227 VUs  26.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m08.6s   
+
+running (1m37.0s), 02278/03773 VUs, 21892 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  91% ] 2278/2278 VUs  27.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m07.6s   
+
+running (1m38.0s), 02340/03835 VUs, 22105 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  95% ] 2340/2340 VUs  28.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m06.6s   
+
+running (1m39.0s), 02396/03892 VUs, 22407 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600   [  98% ] 2396/2397 VUs  29.4s/30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m05.6s   
+
+running (1m40.0s), 02445/03985 VUs, 22544 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m04.6s
+
+running (1m41.0s), 02016/03985 VUs, 22973 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m03.6s
+
+running (1m42.0s), 01854/03985 VUs, 23135 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m02.6s
+
+running (1m43.0s), 01561/03985 VUs, 23428 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m01.6s
+
+running (1m44.0s), 01319/03985 VUs, 23670 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s  600.00 iters/s
+r0800 • [   0% ] waiting        0m00.6s
+
+running (1m45.0s), 01138/03985 VUs, 23851 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [   1% ] 0000/0743 VUs  00.4s/30s  800.00 iters/s
+time="2026-11-22T16:43:01Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": EOF"
+time="2026-11-22T16:43:01Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": EOF"
+time="2026-11-22T16:43:01Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": EOF"
+time="2026-11-22T16:43:01Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": EOF"
+time="2026-11-22T16:43:01Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": EOF"
+time="2026-11-22T16:43:01Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": EOF"
+time="2026-11-22T16:43:01Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": EOF"
+
+running (1m46.0s), 01843/03985 VUs, 23942 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [   5% ] 0749/0960 VUs  01.4s/30s  800.00 iters/s
+
+running (1m47.0s), 01989/04061 VUs, 24229 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [   8% ] 1037/1037 VUs  02.4s/30s  800.00 iters/s
+
+running (1m48.0s), 01960/04210 VUs, 24484 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  11% ] 1185/1185 VUs  03.4s/30s  800.00 iters/s
+
+running (1m49.0s), 01912/04266 VUs, 24726 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  15% ] 1212/1241 VUs  04.4s/30s  800.00 iters/s
+
+running (1m50.0s), 01975/04350 VUs, 24882 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  18% ] 1325/1325 VUs  05.4s/30s  800.00 iters/s
+
+running (1m50.9s), 01986/04468 VUs, 25106 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  21% ] 1442/1443 VUs  06.4s/30s  800.00 iters/s
+
+running (1m53.6s), 01915/04516 VUs, 25487 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  30% ] 1491/1491 VUs  09.1s/30s  800.00 iters/s
+
+running (1m53.8s), 01929/04531 VUs, 25489 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  31% ] 1506/1506 VUs  09.4s/30s  800.00 iters/s
+
+running (1m54.8s), 01976/04583 VUs, 25596 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  35% ] 1558/1558 VUs  10.4s/30s  800.00 iters/s
+
+running (1m55.8s), 02002/04632 VUs, 25658 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  38% ] 1607/1607 VUs  11.4s/30s  800.00 iters/s
+
+running (1m56.8s), 02059/04704 VUs, 25720 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  41% ] 1678/1679 VUs  12.4s/30s  800.00 iters/s
+
+running (1m57.9s), 02110/04760 VUs, 25841 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  45% ] 1735/1735 VUs  13.4s/30s  800.00 iters/s
+
+running (1m58.8s), 02165/04816 VUs, 25902 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  48% ] 1791/1791 VUs  14.4s/30s  800.00 iters/s
+
+running (1m59.9s), 02233/04888 VUs, 26040 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  51% ] 1863/1863 VUs  15.4s/30s  800.00 iters/s
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:15Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:16Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m00.8s), 02241/04944 VUs, 26189 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  55% ] 1917/1919 VUs  16.4s/30s  800.00 iters/s
+time="2026-11-22T16:43:17Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:17Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:17Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m01.8s), 02340/05051 VUs, 26352 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  58% ] 2024/2026 VUs  17.4s/30s  800.00 iters/s
+
+running (2m02.8s), 02428/05147 VUs, 26536 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  61% ] 2122/2122 VUs  18.4s/30s  800.00 iters/s
+
+running (2m03.8s), 02506/05226 VUs, 26650 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  65% ] 2200/2201 VUs  19.4s/30s  800.00 iters/s
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:19Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:20Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m04.8s), 02570/05333 VUs, 26906 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  68% ] 2308/2308 VUs  20.4s/30s  800.00 iters/s
+time="2026-11-22T16:43:21Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m05.8s), 02657/05426 VUs, 27030 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  71% ] 2400/2401 VUs  21.4s/30s  800.00 iters/s
+time="2026-11-22T16:43:22Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:22Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m06.8s), 02774/05558 VUs, 27309 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  75% ] 2533/2533 VUs  22.4s/30s  800.00 iters/s
+
+running (2m07.8s), 02862/05663 VUs, 27568 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  78% ] 2632/2638 VUs  23.4s/30s  800.00 iters/s
+
+running (2m08.8s), 02969/05790 VUs, 27792 complete and 0 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ↓ [ 100% ] 2490/2490 VUs  30s        600.00 iters/s
+r0800   [  81% ] 2752/2765 VUs  24.4s/30s  800.00 iters/s
+
+running (2m09.8s), 03016/05862 VUs, 27956 complete and 14 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s        600.00 iters/s
+r0800   [  85% ] 2817/2837 VUs  25.4s/30s  800.00 iters/s
+
+running (2m10.8s), 02948/05974 VUs, 28071 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s        600.00 iters/s
+r0800   [  88% ] 2948/2949 VUs  26.4s/30s  800.00 iters/s
+
+running (2m11.9s), 03044/06071 VUs, 28201 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s        600.00 iters/s
+r0800   [  91% ] 3044/3046 VUs  27.4s/30s  800.00 iters/s
+
+running (2m12.8s), 03129/06155 VUs, 28391 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s        600.00 iters/s
+r0800   [  95% ] 3129/3130 VUs  28.4s/30s  800.00 iters/s
+
+running (2m13.8s), 03218/06249 VUs, 28515 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s        200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s        400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s        600.00 iters/s
+r0800   [  98% ] 3218/3224 VUs  29.4s/30s  800.00 iters/s
+
+running (2m14.8s), 03164/06269 VUs, 28685 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m15.8s), 02946/06269 VUs, 28903 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:31Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:43020->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:43054->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42988->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42776->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:46176->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42910->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42804->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42904->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42672->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42626->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:46186->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:46200->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:36184->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:43182->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:43094->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42648->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42882->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42750->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42902->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:43036->172.20.0.4:80: read: connection reset by peer"
+
+running (2m16.8s), 02497/06269 VUs, 29352 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:32Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m17.8s), 02309/06269 VUs, 29540 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:33Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:34Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:34Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:34Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:34Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:34Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m18.8s), 02124/06269 VUs, 29725 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:37298->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:34516->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:36246->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:43246->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:35670->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:43236->172.20.0.4:80: read: connection reset by peer"
+
+running (2m19.8s), 01912/06269 VUs, 29937 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:35Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m20.8s), 01709/06269 VUs, 30140 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:36Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:46368->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:46378->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:48306->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:48292->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:48282->172.20.0.4:80: read: connection reset by peer"
+
+running (2m21.8s), 01491/06269 VUs, 30358 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:37Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m22.8s), 01265/06269 VUs, 30584 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42548->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42560->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42534->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42570->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:53708->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:53712->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:53706->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:42550->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m23.7s), 01203/06269 VUs, 30646 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:39Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m24.7s), 01166/06269 VUs, 30683 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:40Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m25.7s), 01126/06269 VUs, 30723 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:41Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m26.7s), 01094/06269 VUs, 30755 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:42Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m27.7s), 01063/06269 VUs, 30786 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:43Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m28.7s), 01012/06269 VUs, 30837 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:44Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:45Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m29.7s), 00909/06269 VUs, 30940 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+
+running (2m30.7s), 00906/06269 VUs, 30943 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+
+running (2m31.7s), 00880/06269 VUs, 30969 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+
+running (2m32.7s), 00860/06269 VUs, 30989 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m33.7s), 00847/06269 VUs, 31002 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:49Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m34.7s), 00786/06269 VUs, 31063 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:50Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m35.7s), 00748/06269 VUs, 31101 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:51Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m36.7s), 00639/06269 VUs, 31210 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:52Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m37.7s), 00587/06269 VUs, 31262 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:53Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m38.7s), 00566/06269 VUs, 31283 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:54Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:44046->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:44022->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:44006->172.20.0.4:80: read: connection reset by peer"
+time="2026-11-22T16:43:55Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": read tcp 172.20.0.6:44030->172.20.0.4:80: read: connection reset by peer"
+
+running (2m39.7s), 00545/06269 VUs, 31304 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+
+running (2m40.7s), 00539/06269 VUs, 31310 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+
+running (2m41.8s), 00521/06269 VUs, 31328 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+
+running (2m42.7s), 00502/06269 VUs, 31347 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+
+running (2m43.7s), 00479/06269 VUs, 31370 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+time="2026-11-22T16:44:00Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:44:00Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:44:00Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:44:00Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+time="2026-11-22T16:44:00Z" level=warning msg="Request Failed" error="Post \"http://nginx:80/api/query\": dial: i/o timeout"
+
+running (2m44.8s), 00473/06269 VUs, 31376 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ↓ [ 100% ] 3243/3243 VUs  30s  800.00 iters/s
+
+running (2m45.7s), 00473/06269 VUs, 31376 complete and 213 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ✓ [ 100% ] 0473/3244 VUs  30s  800.00 iters/s
+
+running (2m46.1s), 00000/06269 VUs, 31376 complete and 686 interrupted iterations
+r0200 ✓ [ 100% ] 0000/0240 VUs  30s  200.00 iters/s
+r0400 ✓ [ 100% ] 0000/1015 VUs  30s  400.00 iters/s
+r0600 ✓ [ 100% ] 0213/2490 VUs  30s  600.00 iters/s
+r0800 ✓ [ 100% ] 0473/3244 VUs  30s  800.00 iters/s

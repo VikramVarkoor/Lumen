@@ -1,0 +1,321 @@
+{
+ "name": "s1cpu-flush0-r3",
+ "colima": {
+  "cpus": 4,
+  "memory_gib": 6.0,
+  "docker_visible_cpus": 4,
+  "docker_visible_memory_gib": 5.77,
+  "colima_list_line": "default    Running    aarch64    4       6GiB      100GiB    docker"
+ },
+ "env": {
+  "colima": {
+   "cpus": 4,
+   "memory_gib": 6.0,
+   "docker_visible_cpus": 4,
+   "docker_visible_memory_gib": 5.77,
+   "colima_list_line": "default    Running    aarch64    4       6GiB      100GiB    docker"
+  },
+  "host": {
+   "cpus": 8,
+   "memory_gib": 8.0,
+   "os": "Darwin 25.6.0"
+  },
+  "images": {
+   "k6": "grafana/k6:0.54.0",
+   "nginx": "nginx:1.27-alpine",
+   "redis": "redis:7-alpine",
+   "node": "v22.23.5"
+  },
+  "docker": "29.5.2",
+  "measured_at": "2026-11-22T19:56:02+04:00",
+  "models": "MOCKED (MOCK_UPSTREAM=1): these results measure Lumen's own overhead, not model speed"
+ },
+ "k6": {
+  "name": "s1cpu-flush0-r3",
+  "colima": {
+   "cpus": "4",
+   "mem_gib": "6.0"
+  },
+  "run_id": "1795363567",
+  "duration_s": 60.217475308000004,
+  "metrics": {
+   "http_req_waiting": {
+    "p(90)": 72.2092058,
+    "p(95)": 136.40926599999977,
+    "p(99)": 322.89939068999917,
+    "max": 1262.513811,
+    "count": 17928,
+    "avg": 27.49747501478134,
+    "min": 0,
+    "med": 3.8833320000000002
+   },
+   "http_reqs": {
+    "count": 17928,
+    "rate": 297.7208843164209
+   },
+   "vus_max": {
+    "value": 430,
+    "min": 360,
+    "max": 430
+   },
+   "http_req_failed{scenario:r0300}": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 17928
+   },
+   "dropped_iterations{scenario:r0300}": {
+    "count": 73,
+    "rate": 1.2122726771027847
+   },
+   "dropped_iterations": {
+    "count": 73,
+    "rate": 1.2122726771027847
+   },
+   "http_req_sending": {
+    "max": 31.218337,
+    "count": 17928,
+    "avg": 0.030200423639000648,
+    "min": 0.004511,
+    "med": 0.0150385,
+    "p(90)": 0.0289889,
+    "p(95)": 0.03972984999999994,
+    "p(99)": 0.12467380999999984
+   },
+   "http_req_receiving": {
+    "max": 1354.167695,
+    "count": 17928,
+    "avg": 695.2814816921061,
+    "min": 544.894752,
+    "med": 664.5804935,
+    "p(90)": 779.0456164,
+    "p(95)": 883.7714090499999,
+    "p(99)": 1128.1492592199977
+   },
+   "http_req_tls_handshaking": {
+    "count": 17928,
+    "avg": 0,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 0
+   },
+   "http_req_waiting{scenario:r0300}": {
+    "avg": 27.49747501478134,
+    "min": 0,
+    "med": 3.8833320000000002,
+    "p(90)": 72.2092058,
+    "p(95)": 136.40926599999977,
+    "p(99)": 322.89939068999917,
+    "max": 1262.513811,
+    "count": 17928
+   },
+   "data_sent": {
+    "rate": 79516.81759337834,
+    "count": 4788302
+   },
+   "http_req_blocked": {
+    "max": 11.680459,
+    "count": 17928,
+    "avg": 0.015329597724230206,
+    "min": 0.001419,
+    "med": 0.002964,
+    "p(90)": 0.010304800000000003,
+    "p(95)": 0.018671,
+    "p(99)": 0.16422052999999986
+   },
+   "http_req_duration{scenario:r0300}": {
+    "min": 552.275777,
+    "med": 672.5742315,
+    "p(90)": 863.8053701,
+    "p(95)": 991.8913174999997,
+    "p(99)": 1324.36080461,
+    "max": 1961.547683,
+    "count": 17928,
+    "avg": 722.8091571305198
+   },
+   "lt_status": {
+    "count": 17928,
+    "rate": 297.7208843164209
+   },
+   "data_received": {
+    "rate": 1414128.997677971,
+    "count": 85155278
+   },
+   "http_req_connecting": {
+    "max": 11.656023,
+    "count": 17928,
+    "avg": 0.006864333444890674,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0.10681892999999999
+   },
+   "http_req_failed": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 17928
+   },
+   "http_req_duration{expected_response:true}": {
+    "p(90)": 863.8053701,
+    "p(95)": 991.8913174999997,
+    "p(99)": 1324.36080461,
+    "max": 1961.547683,
+    "count": 17928,
+    "avg": 722.8091571305198,
+    "min": 552.275777,
+    "med": 672.5742315
+   },
+   "checks": {
+    "rate": 1,
+    "passes": 17928,
+    "fails": 0
+   },
+   "http_req_duration": {
+    "max": 1961.547683,
+    "count": 17928,
+    "avg": 722.8091571305198,
+    "min": 552.275777,
+    "med": 672.5742315,
+    "p(90)": 863.8053701,
+    "p(95)": 991.8913174999997,
+    "p(99)": 1324.36080461
+   },
+   "iterations": {
+    "count": 17928,
+    "rate": 297.7208843164209
+   },
+   "vus": {
+    "value": 204,
+    "min": 195,
+    "max": 396
+   },
+   "iteration_duration": {
+    "max": 2072.236263,
+    "count": 17928,
+    "avg": 728.4400632806772,
+    "min": 647.412181,
+    "med": 675.038603,
+    "p(90)": 875.5164423,
+    "p(95)": 1003.94815035,
+    "p(99)": 1332.8129535799997
+   },
+   "iterations{scenario:r0300}": {
+    "count": 17928,
+    "rate": 297.7208843164209
+   }
+  },
+  "kind": "s1-ramp",
+  "base": "http://app1:3000",
+  "rates": [
+   300
+  ],
+  "step_s": 60
+ },
+ "replica_metric_deltas": {
+  "app1": {
+   "lumen_requests_total{outcome=\"ok\"}": 17928.0,
+   "lumen_request_duration_ms_count": 17928.0,
+   "lumen_cache_total{result=\"miss\"}": 17928.0,
+   "lumen_cache_total{result=\"stored\"}": 17928.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"metrics_ip\"}": 1.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"ip_pre\"}": 17928.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"key\"}": 17928.0,
+   "lumen_client_disconnects_total": 0.0,
+   "lumen_singleflight_total{result=\"leader\"}": 17928.0,
+   "lumen_redis_breaker_open_total": 0.0,
+   "gauges_after": {
+    "lumen_inflight_streams": 0.0,
+    "lumen_singleflight_waiting": 0.0,
+    "lumen_draining": 0.0
+   }
+  },
+  "app2": {
+   "lumen_requests_total": 0.0,
+   "lumen_request_duration_ms_count": 0.0,
+   "lumen_cache_total": 0.0,
+   "lumen_ratelimit_total{mode=\"redis\",result=\"allowed\",tier=\"metrics_ip\"}": 1.0,
+   "lumen_client_disconnects_total": 0.0,
+   "lumen_singleflight_total": 0.0,
+   "lumen_redis_breaker_open_total": 0.0,
+   "gauges_after": {
+    "lumen_inflight_streams": 0.0,
+    "lumen_singleflight_waiting": 0.0,
+    "lumen_draining": 0.0
+   }
+  }
+ },
+ "container_resources": {
+  "nginx": {
+   "cpu_peak_pct": 0.03,
+   "cpu_avg_pct": 0.0,
+   "mem_peak_mib": 9.473,
+   "samples": 30,
+   "mem_first_mib": 9.473,
+   "mem_last_mib": 9.469,
+   "cpu_steady_avg_pct": 0.0
+  },
+  "redis": {
+   "cpu_peak_pct": 9.87,
+   "cpu_avg_pct": 8.2,
+   "mem_peak_mib": 51.74,
+   "samples": 30,
+   "mem_first_mib": 4.742,
+   "mem_last_mib": 51.74,
+   "cpu_steady_avg_pct": 8.1
+  },
+  "app2": {
+   "cpu_peak_pct": 18.43,
+   "cpu_avg_pct": 1.8,
+   "mem_peak_mib": 64.17,
+   "samples": 30,
+   "mem_first_mib": 63.16,
+   "mem_last_mib": 44.63,
+   "cpu_steady_avg_pct": 1.8
+  },
+  "app1": {
+   "cpu_peak_pct": 149.23,
+   "cpu_avg_pct": 103.1,
+   "mem_peak_mib": 349.7,
+   "samples": 30,
+   "mem_first_mib": 99.86,
+   "mem_last_mib": 348.9,
+   "cpu_steady_avg_pct": 101.5
+  },
+  "k6": {
+   "cpu_peak_pct": 51.15,
+   "cpu_avg_pct": 34.0,
+   "mem_peak_mib": 136.9,
+   "samples": 29,
+   "mem_first_mib": 100.4,
+   "mem_last_mib": 136.8,
+   "cpu_steady_avg_pct": 32.5
+  }
+ },
+ "extra": {
+  "host": {
+   "before": {
+    "swap_used_mb": 11745.44,
+    "swap_total_mb": 13312.0,
+    "memory_free_pct": 30,
+    "load_avg_1_5_15": [
+     "5.04",
+     "5.91",
+     "6.48"
+    ]
+   },
+   "after": {
+    "swap_used_mb": 11759.62,
+    "swap_total_mb": 13312.0,
+    "memory_free_pct": 29,
+    "load_avg_1_5_15": [
+     "4.35",
+     "5.56",
+     "6.31"
+    ]
+   }
+  }
+ }
+}

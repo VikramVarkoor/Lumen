@@ -1,0 +1,422 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/cache/.rscinfo",
+  "Commit": "135023e5aca20d05728af6a037098f1bac639d9a",
+  "StartLine": 1,
+  "Fingerprint": "135023e5aca20d05728af6a037098f1bac639d9a:.next/cache/.rscinfo:generic-api-key:1"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "135023e5aca20d05728af6a037098f1bac639d9a",
+  "StartLine": 8,
+  "Fingerprint": "135023e5aca20d05728af6a037098f1bac639d9a:.next/prerender-manifest.json:generic-api-key:8"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "135023e5aca20d05728af6a037098f1bac639d9a",
+  "StartLine": 9,
+  "Fingerprint": "135023e5aca20d05728af6a037098f1bac639d9a:.next/prerender-manifest.json:generic-api-key:9"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "135023e5aca20d05728af6a037098f1bac639d9a",
+  "StartLine": 33,
+  "Fingerprint": "135023e5aca20d05728af6a037098f1bac639d9a:.next/server/app/api/query/route.js:generic-api-key:33"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "135023e5aca20d05728af6a037098f1bac639d9a",
+  "StartLine": 33,
+  "Fingerprint": "135023e5aca20d05728af6a037098f1bac639d9a:.next/server/app/api/query/route.js:generic-api-key:33"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/server-reference-manifest.json",
+  "Commit": "135023e5aca20d05728af6a037098f1bac639d9a",
+  "StartLine": 4,
+  "Fingerprint": "135023e5aca20d05728af6a037098f1bac639d9a:.next/server/server-reference-manifest.json:generic-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/cache/.rscinfo",
+  "Commit": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec",
+  "StartLine": 1,
+  "Fingerprint": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec:.next/cache/.rscinfo:generic-api-key:1"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec",
+  "StartLine": 8,
+  "Fingerprint": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec:.next/prerender-manifest.json:generic-api-key:8"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec",
+  "StartLine": 9,
+  "Fingerprint": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec:.next/prerender-manifest.json:generic-api-key:9"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/server-reference-manifest.json",
+  "Commit": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec",
+  "StartLine": 4,
+  "Fingerprint": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec:.next/server/server-reference-manifest.json:generic-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/cache/.rscinfo",
+  "Commit": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a",
+  "StartLine": 1,
+  "Fingerprint": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a:.next/cache/.rscinfo:generic-api-key:1"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a",
+  "StartLine": 8,
+  "Fingerprint": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a:.next/prerender-manifest.json:generic-api-key:8"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a",
+  "StartLine": 9,
+  "Fingerprint": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a:.next/prerender-manifest.json:generic-api-key:9"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/server-reference-manifest.json",
+  "Commit": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a",
+  "StartLine": 4,
+  "Fingerprint": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a:.next/server/server-reference-manifest.json:generic-api-key:4"
+ },
+ {
+  "RuleID": "anthropic-api-key",
+  "File": ".env.local",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 2,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.env.local:anthropic-api-key:2"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".env.local",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 8,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.env.local:jwt:8"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".env.local",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 9,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.env.local:jwt:9"
+ },
+ {
+  "RuleID": "gcp-api-key",
+  "File": ".env.local",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 4,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.env.local:gcp-api-key:4"
+ },
+ {
+  "RuleID": "openai-api-key",
+  "File": ".env.local",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 3,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.env.local:openai-api-key:3"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/cache/.rscinfo",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 1,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/cache/.rscinfo:generic-api-key:1"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 8,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/prerender-manifest.json:generic-api-key:8"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 9,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/prerender-manifest.json:generic-api-key:9"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/server/app/page.js",
+  "Commit": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec",
+  "StartLine": 129,
+  "Fingerprint": "f88301be10a54d08cd8b9b55fbd3d1d2dcad8cec:.next/server/app/page.js:jwt:129"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/server-reference-manifest.json",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 4,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/server-reference-manifest.json:generic-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 33,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/app/api/query/route.js:generic-api-key:33"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 44,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/app/api/query/route.js:generic-api-key:44"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 55,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/app/api/query/route.js:generic-api-key:55"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 66,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/app/api/query/route.js:jwt:66"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 33,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/app/api/query/route.js:generic-api-key:33"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 44,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/app/api/query/route.js:generic-api-key:44"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 55,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/app/api/query/route.js:generic-api-key:55"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "lib/ai/gemini.ts",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 4,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:lib/ai/gemini.ts:generic-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "lib/ai/anthropic.ts",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 4,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:lib/ai/anthropic.ts:generic-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "lib/ai/openai.ts",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 4,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:lib/ai/openai.ts:generic-api-key:4"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/server/app/page.js",
+  "Commit": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a",
+  "StartLine": 129,
+  "Fingerprint": "2f4a0780fc5d8dc8e079034ffcfea0a94229049a:.next/server/app/page.js:jwt:129"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/server/app/dashboard/page.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 206,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/server/app/dashboard/page.js:jwt:206"
+ },
+ {
+  "RuleID": "openai-api-key",
+  "File": ".env.local",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 3,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.env.local:openai-api-key:3"
+ },
+ {
+  "RuleID": "anthropic-api-key",
+  "File": ".env.local",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 2,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.env.local:anthropic-api-key:2"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".env.local",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 8,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.env.local:jwt:8"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".env.local",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 9,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.env.local:jwt:9"
+ },
+ {
+  "RuleID": "gcp-api-key",
+  "File": ".env.local",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 4,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.env.local:gcp-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/cache/.rscinfo",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 1,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/cache/.rscinfo:generic-api-key:1"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 8,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/prerender-manifest.json:generic-api-key:8"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/prerender-manifest.json",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 9,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/prerender-manifest.json:generic-api-key:9"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/server-reference-manifest.json",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 4,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/server-reference-manifest.json:generic-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 33,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/app/api/query/route.js:generic-api-key:33"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 44,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/app/api/query/route.js:generic-api-key:44"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 55,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/app/api/query/route.js:generic-api-key:55"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 66,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/app/api/query/route.js:jwt:66"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 33,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/app/api/query/route.js:generic-api-key:33"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 44,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/app/api/query/route.js:generic-api-key:44"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": ".next/server/app/api/query/route.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 55,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/app/api/query/route.js:generic-api-key:55"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "lib/ai/gemini.ts",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 4,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:lib/ai/gemini.ts:generic-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "lib/ai/anthropic.ts",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 4,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:lib/ai/anthropic.ts:generic-api-key:4"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "lib/ai/openai.ts",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 4,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:lib/ai/openai.ts:generic-api-key:4"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/server/app/dashboard/page.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 206,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/server/app/dashboard/page.js:jwt:206"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/static/chunks/app/layout.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 51,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/static/chunks/app/layout.js:jwt:51"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/static/chunks/app/dashboard/page.js",
+  "Commit": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7",
+  "StartLine": 95,
+  "Fingerprint": "5ae47469b1e26cd15339f64f1fa03e38c0e18cf7:.next/static/chunks/app/dashboard/page.js:jwt:95"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/static/chunks/app/layout.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 51,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/static/chunks/app/layout.js:jwt:51"
+ },
+ {
+  "RuleID": "jwt",
+  "File": ".next/static/chunks/app/dashboard/page.js",
+  "Commit": "28d80309a11e08604f18626ae52e14fde3b288df",
+  "StartLine": 95,
+  "Fingerprint": "28d80309a11e08604f18626ae52e14fde3b288df:.next/static/chunks/app/dashboard/page.js:jwt:95"
+ }
+]

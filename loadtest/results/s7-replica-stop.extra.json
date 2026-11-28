@@ -1,0 +1,335 @@
+{
+ "host": {
+  "before": {
+   "swap_used_mb": 12286.62,
+   "swap_total_mb": 13312.0,
+   "memory_free_pct": 31,
+   "load_avg_1_5_15": [
+    "5.03",
+    "7.25",
+    "6.96"
+   ]
+  },
+  "after": {
+   "swap_used_mb": 12247.81,
+   "swap_total_mb": 13312.0,
+   "memory_free_pct": 29,
+   "load_avg_1_5_15": [
+    "4.33",
+    "6.27",
+    "6.60"
+   ]
+  }
+ },
+ "bucket_s": 5.0,
+ "first_request_unix": 1795365266.719777,
+ "events_s_from_start": {
+  "stop": 23.6,
+  "restart": 54.7
+ },
+ "timeline": [
+  {
+   "t_start_s": 0.0,
+   "requests": 312,
+   "ok": 312,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 656.2,
+   "p95_ms": 678.9,
+   "modes": {
+    "redis": 312
+   },
+   "statuses": {
+    "200": 312
+   }
+  },
+  {
+   "t_start_s": 5.0,
+   "requests": 300,
+   "ok": 300,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 653.1,
+   "p95_ms": 659.7,
+   "modes": {
+    "redis": 300
+   },
+   "statuses": {
+    "200": 300
+   }
+  },
+  {
+   "t_start_s": 10.0,
+   "requests": 300,
+   "ok": 300,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 653.8,
+   "p95_ms": 666.5,
+   "modes": {
+    "redis": 300
+   },
+   "statuses": {
+    "200": 300
+   }
+  },
+  {
+   "t_start_s": 15.0,
+   "requests": 300,
+   "ok": 300,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 653.1,
+   "p95_ms": 659.1,
+   "modes": {
+    "redis": 300
+   },
+   "statuses": {
+    "200": 300
+   }
+  },
+  {
+   "t_start_s": 20.0,
+   "requests": 305,
+   "ok": 305,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 652.6,
+   "p95_ms": 664.1,
+   "modes": {
+    "redis": 305
+   },
+   "statuses": {
+    "200": 305
+   }
+  },
+  {
+   "t_start_s": 25.0,
+   "requests": 300,
+   "ok": 300,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 655.5,
+   "p95_ms": 682.0,
+   "modes": {
+    "redis": 300
+   },
+   "statuses": {
+    "200": 300
+   }
+  },
+  {
+   "t_start_s": 30.0,
+   "requests": 304,
+   "ok": 304,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 652.9,
+   "p95_ms": 662.7,
+   "modes": {
+    "redis": 304
+   },
+   "statuses": {
+    "200": 304
+   }
+  },
+  {
+   "t_start_s": 35.0,
+   "requests": 296,
+   "ok": 296,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 654.0,
+   "p95_ms": 741.9,
+   "modes": {
+    "redis": 296
+   },
+   "statuses": {
+    "200": 296
+   }
+  },
+  {
+   "t_start_s": 40.0,
+   "requests": 296,
+   "ok": 296,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 651.6,
+   "p95_ms": 658.5,
+   "modes": {
+    "redis": 296
+   },
+   "statuses": {
+    "200": 296
+   }
+  },
+  {
+   "t_start_s": 45.0,
+   "requests": 296,
+   "ok": 296,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 651.3,
+   "p95_ms": 656.6,
+   "modes": {
+    "redis": 296
+   },
+   "statuses": {
+    "200": 296
+   }
+  },
+  {
+   "t_start_s": 50.0,
+   "requests": 295,
+   "ok": 295,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 651.9,
+   "p95_ms": 662.6,
+   "modes": {
+    "redis": 295
+   },
+   "statuses": {
+    "200": 295
+   }
+  },
+  {
+   "t_start_s": 55.0,
+   "requests": 308,
+   "ok": 308,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 654.0,
+   "p95_ms": 671.7,
+   "modes": {
+    "redis": 308
+   },
+   "statuses": {
+    "200": 308
+   }
+  },
+  {
+   "t_start_s": 60.0,
+   "requests": 311,
+   "ok": 311,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 655.6,
+   "p95_ms": 688.1,
+   "modes": {
+    "redis": 311
+   },
+   "statuses": {
+    "200": 311
+   }
+  },
+  {
+   "t_start_s": 65.0,
+   "requests": 304,
+   "ok": 304,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 653.1,
+   "p95_ms": 660.6,
+   "modes": {
+    "redis": 304
+   },
+   "statuses": {
+    "200": 304
+   }
+  },
+  {
+   "t_start_s": 70.0,
+   "requests": 303,
+   "ok": 303,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 652.7,
+   "p95_ms": 659.0,
+   "modes": {
+    "redis": 303
+   },
+   "statuses": {
+    "200": 303
+   }
+  },
+  {
+   "t_start_s": 75.0,
+   "requests": 300,
+   "ok": 300,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 653.8,
+   "p95_ms": 670.9,
+   "modes": {
+    "redis": 300
+   },
+   "statuses": {
+    "200": 300
+   }
+  },
+  {
+   "t_start_s": 80.0,
+   "requests": 171,
+   "ok": 171,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 888.5,
+   "p95_ms": 3029.5,
+   "modes": {
+    "redis": 171
+   },
+   "statuses": {
+    "200": 171
+   }
+  },
+  {
+   "t_start_s": 85.0,
+   "requests": 209,
+   "ok": 209,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 994.8,
+   "p95_ms": 2638.8,
+   "modes": {
+    "redis": 117,
+    "memory": 92
+   },
+   "statuses": {
+    "200": 209
+   }
+  },
+  {
+   "t_start_s": 90.0,
+   "requests": 362,
+   "ok": 362,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 668.6,
+   "p95_ms": 2664.3,
+   "modes": {
+    "memory": 38,
+    "redis": 324
+   },
+   "statuses": {
+    "200": 362
+   }
+  },
+  {
+   "t_start_s": 95.0,
+   "requests": 264,
+   "ok": 264,
+   "failed": 0,
+   "cut_short": 0,
+   "p50_ms": 656.0,
+   "p95_ms": 673.9,
+   "modes": {
+    "redis": 264
+   },
+   "statuses": {
+    "200": 264
+   }
+  }
+ ],
+ "docker_stop_of_replica_took_s": 1.1
+}

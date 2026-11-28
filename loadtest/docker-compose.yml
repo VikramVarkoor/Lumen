@@ -1,0 +1,83 @@
+# The load-test stack: Redis, two app replicas, nginx in front, and k6 (run on demand).
+# Started and driven by loadtest/run.sh; you normally never call this file directly.
+#
+# Everything uses MOCK_UPSTREAM=1: no real model is ever called, so the numbers measure Lumen's own
+# overhead (HTTP, SSE, Redis, rate limiting, coalescing), not model speed, and nothing costs money.
+name: lumen-loadtest
+
+x-app: &app
+  image: lumen-loadtest
+  restart: "no"
+  environment:
+    MOCK_UPSTREAM: "1"
+    ALLOW_MOCK_UPSTREAM: "1"   # mock mode is refused in a production build without this second switch
+    MOCK_DELAY_MS: ${LT_MOCK_DELAY_MS:-300}
+    # LT_REDIS_URL="" (set but empty) turns Redis off, to measure the in-memory fallback.
+    REDIS_URL: ${LT_REDIS_URL-redis://redis:6379}
+    TRUSTED_PROXY_HOPS: "1"
+    # Limits are lifted far out of the way unless a scenario sets them.
+    RATE_LIMIT_IP_PRE: ${LT_RL_PRE:-100000000}
+    RATE_LIMIT_USER: ${LT_RL_USER:-100000000}
+    RATE_LIMIT_IP: ${LT_RL_IP:-100000000}
+    METRICS_TOKEN: loadtest-token
+    METRICS_RATE_LIMIT: "100000"
+    SINGLEFLIGHT: ${LT_SINGLEFLIGHT:-1}
+    DRAIN_GRACE_MS: ${LT_DRAIN_GRACE_MS:-5000}
+    HOSTNAME: 0.0.0.0
+    # Redis timeouts: lifted from the production defaults (150 / 400 ms). On this shared, memory-starved laptop a burst
+    # of requests can exceed 150 ms per command, which opens the circuit breaker for 5 s and silently turns coalescing
+    # and the shared rate limit off. The first S3 run kept in results/ shows exactly that. See README, "Known limits".
+    REDIS_COMMAND_TIMEOUT_MS: ${LT_REDIS_TIMEOUT_MS:-1000}
+    REDIS_READY_WAIT_MS: ${LT_REDIS_READY_MS:-2000}
+    SSE_FLUSH_MS: ${LT_SSE_FLUSH_MS:-30}
+    NODE_OPTIONS: ${LT_NODE_OPTIONS:-}   # only set by `run.sh profile`
+  volumes: ["./results/prof:/prof"]
+  stop_grace_period: 20s
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  app1:
+    <<: *app
+    build:
+      context: ..
+    ports: ["127.0.0.1:3401:3000"]
+
+  app2:
+    <<: *app
+    ports: ["127.0.0.1:3402:3000"]
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["127.0.0.1:3400:80", "127.0.0.1:3405:81"]
+    depends_on: [app1, app2]
+    restart: "no"
+
+  k6:
+    image: grafana/k6:0.54.0
+    profiles: ["tools"]
+    entrypoint: ["k6"]
+    user: "0:0"
+    volumes: ["./:/lt"]
+    environment:
+      - COLIMA_CPUS
+      - COLIMA_MEM_GIB
+      - LT_NAME
+      - LT_BASE
+      - LT_RUN_ID
+      - LT_RATES
+      - LT_STEP_S
+      - LT_RATE
+      - LT_DURATION_S
+      - LT_VUS
+      - LT_TRIALS
+      - LT_USER
+      - LT_MOCK_DELAY_MS
