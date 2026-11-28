@@ -391,7 +391,9 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce), (pointer: coarse) { .tilt { transform: none; } }
 
 /* ---------- Streaming text: new words fade in (components/ui/Markdown animate) ---------- */
-.prose.anim .w { display: inline-block; animation: word-in 0.55s var(--ease) both; }
+/* 'backwards', never 'both' or 'forwards': keeping a finished animation attached made the browser go on treating every
+   word as animating, and a long answer dropped from 60 to about 20-30 frames a second. It looks the same either way. */
+.prose.anim .w { display: inline-block; animation: word-in 0.55s var(--ease) backwards; }
 @keyframes word-in { from { opacity: 0; filter: blur(5px); transform: translateY(4px); } }
 
 /* ---------- Command palette ---------- */

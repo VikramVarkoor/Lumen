@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { getEnergy, isCalm } from '@/lib/fx/energy'
+import { getEnergy } from '@/lib/fx/energy'
 import { isLowEnd } from '@/lib/fx/quality'
 
 // Full-screen WebGL background: flowing spectral caustics. A domain-warped noise field is sampled
@@ -183,7 +183,6 @@ export function ShaderBackground() {
     const mouse = { x: 0.5, y: 0.55, tx: 0.5, ty: 0.55 }
     let energy = 0
     let pulse = 0
-    let skipped = false
 
     const resize = () => {
       canvas.width = Math.max(2, Math.floor(window.innerWidth * scale))
@@ -229,8 +228,7 @@ export function ShaderBackground() {
       energy += (getEnergy() - energy) * Math.min(1, dt * 2.5)
       pulse *= Math.exp(-dt * 2)
 
-      skipped = isCalm() && !skipped // half rate while the answer is written; the motion keeps its speed
-      if (!skipped) draw((now - t0) / 1000)
+      draw((now - t0) / 1000)
     }
 
     const onMove = (e: PointerEvent) => {
