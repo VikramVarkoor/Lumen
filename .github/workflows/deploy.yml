@@ -45,6 +45,9 @@ jobs:
 
   build:
     needs: test
+    # Until the AWS roles exist (repository variable AWS_BUILD_ROLE_ARN, printed by infra/bootstrap.sh), a push to main
+    # only runs the tests. This job is then skipped, and so is everything that needs it: nothing talks to AWS.
+    if: ${{ vars.AWS_BUILD_ROLE_ARN != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

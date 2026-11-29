@@ -68,6 +68,13 @@ describe('deploy.yml (main only)', () => {
     expect(Object.keys(w.on).sort()).toEqual(['push', 'workflow_dispatch'])
     expect(w.on.push.branches).toEqual(['main'])
   })
+  it('without the AWS role configured it runs the tests only: build is skipped, and with it deploy, verify and rollback', () => {
+    expect(String(w.jobs.build.if)).toContain("vars.AWS_BUILD_ROLE_ARN != ''")
+    expect(w.jobs.test.if).toBeUndefined()
+    // deploy and verify have no condition of their own, so GitHub skips them when the job they need was skipped
+    expect(w.jobs.deploy.if).toBeUndefined()
+    expect(w.jobs.verify.if).toBeUndefined()
+  })
   it('can ask for an identity token only in the jobs that talk to AWS', () => {
     const withToken = Object.entries(w.jobs).filter(([, j]: any) => j.permissions?.['id-token'] === 'write').map(([n]) => n).sort()
     expect(withToken).toEqual(['build', 'deploy', 'rollback'])
