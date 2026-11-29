@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { tiltAngles } from '@/lib/fx/tilt'
 
 // Pointer-driven surface effects, done with one delegated listener:
 //  - .glass: feeds the cursor position in as --mx/--my (the stylesheet draws a soft highlight there)
@@ -36,8 +37,9 @@ export function PointerLight() {
         const r = tilt.getBoundingClientRect()
         const px = (e.clientX - r.left) / r.width - 0.5
         const py = (e.clientY - r.top) / r.height - 0.5
-        tilt.style.setProperty('--ry', `${(px * 5).toFixed(2)}deg`)
-        tilt.style.setProperty('--rx', `${(-py * 4).toFixed(2)}deg`)
+        const { rx, ry } = tiltAngles(px, py, r.width, r.height)
+        tilt.style.setProperty('--ry', `${ry.toFixed(3)}deg`)
+        tilt.style.setProperty('--rx', `${rx.toFixed(3)}deg`)
       }
     }
     const onLeave = () => {
