@@ -27,7 +27,7 @@ export function Ring({
 
   return (
     <div className="ring" style={{ width: size, height: size }} role="img" aria-label={`${Math.round(value)} percent`}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ color }}>
         <circle className="ring-track" cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} />
         <circle
           className="ring-fill"
