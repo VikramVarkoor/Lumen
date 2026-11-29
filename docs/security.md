@@ -99,13 +99,13 @@ This is not t3.small data. A repeat on the real instance belongs to stage 4c and
 Done:
 
 - Database migration run on the live database.
+- The new code is live on the Vercel site; signed-in history works there.
 - New Supabase publishable and secret keys in use; the leaked legacy keys are disabled and refused.
 
 Still to do:
 
 1. Check that one signed-in user cannot see another's rows on the live database.
 2. Confirm the old Groq, Anthropic, OpenAI and Google keys are revoked at each provider.
-3. Ship the new code to the live site. Until then its two retired Groq models fail, so it also cannot save history.
 
 Also open:
 

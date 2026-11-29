@@ -15,7 +15,7 @@ import './styles/workspace.css'
 import './styles/history.css'
 
 export const metadata: Metadata = {
-  title: 'Lumen — Ask once, hear from every model',
+  title: 'Lumen: Ask once, hear from every model',
   description: 'Ask GPT-OSS, Qwen and Gemini in parallel. A judge model scores the answers and synthesizes the best one.',
 }
 
