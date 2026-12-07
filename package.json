@@ -17,7 +17,7 @@
     "loadtest": "bash loadtest/run.sh all"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.39.0",
+    "@anthropic-ai/sdk": "^1.14.0",
     "@google/generative-ai": "^0.24.0",
     "@supabase/supabase-js": "^2.49.0",
     "groq-sdk": "^1.1.2",
