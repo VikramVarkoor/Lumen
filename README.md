@@ -2,7 +2,7 @@
 
 **Multi-model LLM gateway & streaming aggregator** — GPT-OSS 120B, Qwen 3.8 27B, and Gemini 3.5 Flash Lite answer your question in parallel over SSE, a Gemini judge synthesizes the best response, and a hardened Redis/nginx backend handles caching, coalescing, and rate limiting.
 
-**[→ Live Demo](https://lumen-ten-psi.vercel.app/dashboard)** · **[Security & Threat Model](./SECURITY.md)**
+**[→ Live Demo](https://lumen-ten-psi.vercel.app/dashboard)** · **[Security & Threat Model](./docs/security.md)**
 
 ---
 
@@ -52,7 +52,7 @@ Under the hood, the self-hosted stack pairs Next.js with Redis, nginx, and 30 ms
 
 ## Benchmarks & Hardening
 
-All load and abuse tests ran locally on a single laptop VM against the Docker + nginx + Redis stack with **mocked model providers** to isolate gateway overhead (not real upstream LLM latency). Full methodology, threat model, and open risks are in [`SECURITY.md`](./SECURITY.md) and [`docs/abuse-test.md`](./docs/abuse-test.md).
+All load and abuse tests ran locally on a single laptop VM against the Docker + nginx + Redis stack with **mocked model providers** to isolate gateway overhead (not real upstream LLM latency). Full methodology, threat model, and open risks are in [`docs/security.md`](./docs/security.md) and [`docs/abuse-test.md`](./docs/abuse-test.md).
 
 | Test | Setup | Result |
 |------|-------|--------|
@@ -69,7 +69,7 @@ All load and abuse tests ran locally on a single laptop VM against the Docker + 
 
 ### 1. Clone & install
 ```bash
-git clone [https://github.com/VikramVarkoor/Lumen](https://github.com/VikramVarkoor/Lumen)
+git clone https://github.com/VikramVarkoor/Lumen
 cd Lumen
 npm install
 ```
@@ -141,7 +141,7 @@ infra/ & deploy/            ← nginx reverse proxy, AWS/CloudFront IaC, deploy 
 loadtest/ & abuse/          ← Grafana k6 load scripts + local flood/slowloris/payload abuse suite
 tests/                      ← Vitest unit, route, security, and CI policy tests (with mutation checks)
 supabase/                   ← Schema & RLS migrations
-SECURITY.md                 ← Full threat model, header summary, and open risks
+docs/security.md            ← Full threat model, header summary, and open risks
 ```
 
 ## Streaming Protocol
@@ -174,7 +174,7 @@ Computed in code using pairwise word-overlap (Jaccard similarity) across all mod
 - **Live demo (Vercel):** Serves the hosted app and signed-in Supabase history. Runs without Redis (uses in-memory rate-limit fallback). Set your provider keys and public Supabase vars in Vercel project settings:
 ```env
 GROQ_API_KEY=gsk_...
-NEXT_PUBLIC_SUPABASE_URL=[https://your-project.supabase.co](https://your-project.supabase.co)
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 ```
 *(Plus your Gemini API key from `.env.example`.)*
