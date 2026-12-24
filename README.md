@@ -72,3 +72,111 @@ All load and abuse tests ran locally on a single laptop VM against the Docker + 
 git clone [https://github.com/VikramVarkoor/Lumen](https://github.com/VikramVarkoor/Lumen)
 cd Lumen
 npm install
+```
+
+### 2. Configure environment
+```bash
+cp .env.example .env.local
+```
+
+Fill in the keys from `.env.example`:
+- `GROQ_API_KEY` — [console.groq.com](https://console.groq.com)
+- Gemini API key (see `.env.example` for exact variable name)
+- `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase publishable/anon key
+- `REDIS_URL` *(optional)* — enables shared caching, coalescing, and distributed rate limiting (falls back to in-memory without it)
+
+> `SUPABASE_SERVICE_ROLE_KEY` is intentionally **not** used anywhere in the app; all DB reads and writes run with the caller's token under RLS.
+
+### 3. Set up Supabase
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Run the SQL schema and RLS migrations in `supabase/`
+3. Enable **Email Auth** under Authentication → Providers
+
+### 4. Run
+```bash
+# Local dev server
+npm run dev
+
+# Full containerized stack (Next.js + nginx + Redis)
+docker compose up --build
+
+# Unit, route, and security tests
+npm test
+```
+
+Open [http://localhost:3000](http://localhost:3000)
+
+---
+
+## Architecture
+```
+app/
+├── api/
+│   ├── query/route.ts      ← SSE stream: parallel models, 30 ms batching, coalescing & caps
+│   ├── history/route.ts    ← Query history (auth-gated, RLS + ownership filter)
+│   ├── health/             ← Liveness + optional synthetic stream check
+│   ├── capacity/           ← Public rate-limit / daily cap status
+│   └── metrics/            ← Operator metrics (token-gated)
+├── dashboard/page.tsx      ← Main UI
+├── history/page.tsx        ← History browser
+└── layout.tsx
+
+lib/
+├── ai/                     ← Provider streaming clients + Gemini judge & verdict
+├── db/supabase.ts          ← Caller-scoped Supabase helpers (no service-role key)
+├── hooks/
+│   ├── useQuery.ts         ← Streaming state hook
+│   └── useAuth.ts          ← Auth hook
+└── utils/agreement.ts      ← Pairwise Jaccard word-overlap score
+
+components/
+├── query/                  ← QueryInput, ModelSelector
+├── results/                ← ModelCard, SynthesisPanel, AgreementBadge, DivergenceCard, VerdictPanel
+├── layout/Navbar.tsx
+└── ui/AuthModal.tsx
+
+infra/ & deploy/            ← nginx reverse proxy, AWS/CloudFront IaC, deploy scripts
+loadtest/ & abuse/          ← Grafana k6 load scripts + local flood/slowloris/payload abuse suite
+tests/                      ← Vitest unit, route, security, and CI policy tests (with mutation checks)
+supabase/                   ← Schema & RLS migrations
+SECURITY.md                 ← Full threat model, header summary, and open risks
+```
+
+## Streaming Protocol
+
+The `/api/query` route streams all selected models concurrently via `Promise.all`, buffering outgoing SSE frames in 30 ms batches:
+```
+data: {"type":"response_chunk","modelId":"gpt-oss-120b","content":"..."}
+data: {"type":"response_chunk","modelId":"qwen-3.8-27b","content":"..."}
+data: {"type":"response_chunk","modelId":"gemini-3.5-flash-lite","content":"..."}
+... (interleaved in 30 ms batches as models stream in parallel)
+data: {"type":"agreement","agreement":{"score":22,"label":"low","breakdown":[...]}}
+data: {"type":"synthesis_chunk","content":"..."}
+... (Gemini judge synthesis streams token by token)
+data: {"type":"verdict","verdict":{"best":"...","scores":[...],"reasoning":"..."}}
+data: {"type":"done","queryId":"uuid-..."}
+```
+
+The `useQuery` hook updates each model's state independently as chunks arrive.
+
+## Agreement Score
+
+Computed in code using pairwise word-overlap (Jaccard similarity) across all model response pairs:
+
+- **High** (60–100%): Models substantially agree
+- **Medium** (35–59%): Partial agreement, mixed perspectives
+- **Low** (0–34%): Models diverged significantly
+
+## Deployment
+
+- **Live demo (Vercel):** Serves the hosted app and signed-in Supabase history. Runs without Redis (uses in-memory rate-limit fallback). Set your provider keys and public Supabase vars in Vercel project settings:
+```env
+GROQ_API_KEY=gsk_...
+NEXT_PUBLIC_SUPABASE_URL=[https://your-project.supabase.co](https://your-project.supabase.co)
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+```
+*(Plus your Gemini API key from `.env.example`.)*
+
+- **Self-hosted / AWS stack:** Multi-replica Docker, nginx, Redis, and CloudFront configs live in `deploy/`, `infra/`, and `docker-compose.yml`. AWS deploy jobs in `.github/workflows/` are skipped until OIDC roles are provisioned.
